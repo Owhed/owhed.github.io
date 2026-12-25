@@ -262,8 +262,9 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
   <p class="reveal mt-4 text-lg text-soft">Оценки мои, любимые отмечены сердцем</p>
   <div class="card glass reveal mt-10 p-3 md:p-6">
     <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2" id="animeList"></ul>
-    <button class="btn btn-glass mx-auto mb-3 mt-5 flex min-h-12 cursor-pointer items-center rounded-full border border-edge px-7 font-semibold md:mb-0" id="animeMore" type="button"></button>
+    <button class="btn btn-glass mx-auto mb-3 mt-5 block min-h-12 cursor-pointer items-center rounded-full border border-edge px-7 font-semibold md:mb-0" id="animeMore" type="button"></button>
   </div>
+  <p class="mt-5 text-[15px] text-soft"><a class="underline decoration-accent decoration-2 underline-offset-4" href="https://old.yummyani.me/users/id281995?tab=watched" target="_blank" rel="noopener">Мой список на YummyAnime</a></p>
 </section>
 
 <section id="contacts" class="py-20 md:py-32">
@@ -320,7 +321,7 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     'GitHub сейчас не ответил, это последний сохранённый список. Полный список есть в профиле на GitHub.': 'GitHub didn’t respond, so this is the last saved list. The full list is on the GitHub profile.',
     'Без описания': 'No description', 'Обновлён': 'Updated',
     'Моё аниме': 'My anime', 'Оценки мои, любимые отмечены сердцем': 'My own scores, favorites are marked with a heart',
-    'Показать все': 'Show all', 'Свернуть': 'Show less', 'любимое': 'favorite',
+    'Показать все': 'Show all', 'Мой список на YummyAnime': 'My list on YummyAnime', 'Свернуть': 'Show less', 'любимое': 'favorite',
     'Напиши мне': 'Get in touch', 'Скопировать Email': 'Copy email', 'Мой бот': 'My bot',
     'Email скопирован': 'Email copied', 'Не удалось скопировать. Адрес:': 'Couldn’t copy. The address:',
     'Тимур, Owhed': 'Timur, Owhed',
@@ -472,71 +473,98 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
   };
 
   /* ---------- Аниме ----------
-     Строка: [название, английское название, моя оценка (0 = без оценки), 1 = любимое].
-     Обложки лежат одной картинкой в CSS (.poster) в том же порядке, поэтому
-     новые тайтлы добавляй в конец списка: у них вместо обложки будет значок. */
-  const anime = [
-    ["100 девушек, которые очень-очень-очень-очень-очень сильно тебя любят", "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You", 8],
-    ["100 девушек, которые очень-очень-очень-очень-очень сильно тебя любят 2", "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You 2", 9],
-    ["100 девушек, которые очень-очень-очень-очень-очень сильно тебя любят 3", "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You 3", 10],
-    ["Адзуманга", "Azumanga Daioh", 7],
-    ["Аля иногда кокетничает со мной по-русски", "Alya Sometimes Hides Her Feelings in Russian", 10],
-    ["Благоухающий цветок расцветает с достоинством", "The Fragrant Flower Blooms with Dignity", 10],
-    ["Девушки в последнем путешествии", "Girls' Last Tour", 9],
-    ["Девушки-пони: Славное дерби", "Umamusume: Pretty Derby", 10],
-    ["Девушки-пони: Славное дерби 2", "Umamusume: Pretty Derby 2", 10],
-    ["Девушки-пони: Славное дерби 3", "Umamusume: Pretty Derby 3", 7],
-    ["Девушки-пони: Славное дерби — Дорога к вершине", "Umamusume: Pretty Derby – Road to the Top", 0],
-    ["Девушки-пони: Славное дерби — Начало новой эры", "Umamusume: Pretty Derby – Beginning of a New Era", 10],
-    ["Девушки-пони: Славное дерби — Первая годовщина", "Umamusume: Pretty Derby – 1st Anniversary", 0],
-    ["Кошачий рай", "Nekopara", 10],
-    ["Кошачий рай: Обещания кошечек", "Nekopara: Kittens' Promise", 10],
-    ["Кошачий рай — OVA", "Nekopara OVA", 10],
-    ["Кэйон!", "K-On!", 9],
-    ["Кэйон!!", "K-On!!", 9],
-    ["Кэйон! — Фильм", "K-On! The Movie", 10],
-    ["Мой братик теперь не братик!", "Onimai: I'm Now Your Sister!", 10],
-    ["Мой сэмпай раздражает!", "My Senpai Is Annoying", 10],
-    ["Не издевайся, Нагаторо", "Don't Toy with Me, Miss Nagatoro", 9],
-    ["Не издевайся, Нагаторо: Вторая атака", "Don't Toy with Me, Miss Nagatoro: 2nd Attack", 10],
-    ["Не издевайся, Нагаторо: Вторая атака – Мини-аниме", "Don't Toy with Me, Miss Nagatoro: 2nd Attack – Mini Anime", 10],
-    ["Не моя вина, что я не популярна!", "WataMote: No Matter How I Look at It, It's You Guys' Fault I'm Not Popular!", 6],
-    ["Непостижимая Ахарэн", "Aharen-san Is Indecipherable", 9],
-    ["Непостижимая Ахарэн 2", "Aharen-san Is Indecipherable 2", 10, 1],
-    ["Одинокий рокер!", "Bocchi the Rock!", 10, 1],
-    ["Пять невест", "The Quintessential Quintuplets", 10],
-    ["Пять невест 2", "The Quintessential Quintuplets 2", 10],
-    ["Пять невест: Медовый месяц", "The Quintessential Quintuplets: Honeymoon", 10],
-    ["Пять невест — Спешл", "The Quintessential Quintuplets – Special", 10],
-    ["Пять невест — Фильм", "The Quintessential Quintuplets Movie", 10],
-    ["Семья шпиона", "Spy x Family", 0],
-    ["Становясь волшебницей", "", 10],
-    ["Счастливая звезда", "Lucky Star", 10],
-    ["Твоё имя", "Your Name.", 10],
-    ["ТораДора!", "Toradora!", 0],
-    ["Форма голоса", "A Silent Voice", 10],
-    ["Эта фарфоровая кукла влюбилась", "My Dress-Up Darling", 10],
-    ["Эта фарфоровая кукла влюбилась 2", "My Dress-Up Darling 2", 10, 1],
-    ["Этот глупый свин не понимает мечту девочки-зайки", "Rascal Does Not Dream of Bunny Girl Senpai", 10],
-    ["Этот глупый свин не понимает мечту девочки-мечтательницы", "Rascal Does Not Dream of a Dreaming Girl", 10],
-    ["Этот глупый свин не понимает мечту девушки с рюкзаком", "Rascal Does Not Dream of a Knapsack Kid", 10],
-    ["Этот глупый свин не понимает мечту Санта-Клауса", "Rascal Does Not Dream of Santa Claus", 10],
-    ["Этот глупый свин не понимает мечту сестры на прогулке", "Rascal Does Not Dream of a Sister Venturing Out", 10],
-    ["Я подружился со второй самой симпатичной девушкой в классе", "I Made Friends with the Second Prettiest Girl in My Class", 10],
-    ["Я хочу съесть твою поджелудочную", "I Want to Eat Your Pancreas", 10]
+     При каждом открытии сайт берёт свежий список «Просмотрено» и оценки
+     из профиля на YummyAnime. Править код для новых тайтлов не нужно.
+     Список ниже запасной: он виден, пока идёт загрузка или если сайт не ответил.
+     Строка: [id на YummyAnime, название, английское название, оценка (0 = нет), 1 = любимое].
+     Английские названия берутся отсюда по id; у новых тайтлов будет русское,
+     пока не допишешь строку в конец списка. */
+  const YUMMY_USER = 281995;
+  const saved = [
+    [10686, "100 девушек, которые очень-очень-очень-очень-очень сильно тебя любят", "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You", 8],
+    [11580, "100 девушек, которые очень-очень-очень-очень-очень сильно тебя любят 2", "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You 2", 9],
+    [24345, "100 девушек, которые очень-очень-очень-очень-очень сильно тебя любят 3", "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You 3", 10],
+    [8673, "Адзуманга", "Azumanga Daioh", 7],
+    [10907, "Аля иногда кокетничает со мной по-русски", "Alya Sometimes Hides Her Feelings in Russian", 10],
+    [14770, "Благоухающий цветок расцветает с достоинством", "The Fragrant Flower Blooms with Dignity", 10],
+    [6261, "Девушки в последнем путешествии", "Girls' Last Tour", 9],
+    [8651, "Девушки-пони: Славное дерби", "Umamusume: Pretty Derby", 10],
+    [6934, "Девушки-пони: Славное дерби 2", "Umamusume: Pretty Derby 2", 10],
+    [11268, "Девушки-пони: Славное дерби 3", "Umamusume: Pretty Derby 3", 7],
+    [10402, "Девушки-пони: Славное дерби — Дорога к вершине", "Umamusume: Pretty Derby – Road to the Top", 0],
+    [11606, "Девушки-пони: Славное дерби — Начало новой эры", "Umamusume: Pretty Derby – Beginning of a New Era", 10],
+    [11223, "Девушки-пони: Славное дерби — Первая годовщина", "Umamusume: Pretty Derby – 1st Anniversary", 0],
+    [7439, "Кошачий рай", "Nekopara", 10],
+    [8914, "Кошачий рай: Обещания кошечек", "Nekopara Extra", 10],
+    [4893, "Кошачий рай — OVA", "Nekopara OVA", 10],
+    [5500, "Кэйон!", "K-On!", 9],
+    [6838, "Кэйон!!", "K-On!!", 9],
+    [5261, "Кэйон! — Фильм", "K-On! The Movie", 10],
+    [4641, "Мой братик теперь не братик!", "Onimai: I'm Now Your Sister!", 10],
+    [858, "Мой сэмпай раздражает!", "My Senpai Is Annoying", 10],
+    [947, "Не издевайся, Нагаторо", "Don't Toy with Me, Miss Nagatoro", 9],
+    [4616, "Не издевайся, Нагаторо: Вторая атака", "Don't Toy with Me, Miss Nagatoro: 2nd Attack", 10],
+    [4783, "Не издевайся, Нагаторо: Вторая атака – Мини-аниме", "Don't Toy with Me, Miss Nagatoro: 2nd Attack – Mini Anime", 10],
+    [8024, "Не моя вина, что я не популярна!", "WataMote: No Matter How I Look at It, It's You Guys' Fault I'm Not Popular!", 6],
+    [5460, "Непостижимая Ахарэн", "Aharen-san Is Indecipherable", 9],
+    [13785, "Непостижимая Ахарэн 2", "Aharen-san Is Indecipherable 2", 10, 1],
+    [4689, "Одинокий рокер!", "Bocchi the Rock!", 10, 1],
+    [1215, "Пять невест", "The Quintessential Quintuplets", 10],
+    [1216, "Пять невест 2", "The Quintessential Quintuplets 2", 10],
+    [12476, "Пять невест: Медовый месяц", "The Quintessential Quintuplets*", 10],
+    [10479, "Пять невест — Спешл", "The Quintessential Quintuplets~", 10],
+    [4753, "Пять невест — Фильм", "The Quintessential Quintuplets Movie", 10],
+    [4951, "Семья шпиона", "Spy x Family", 0],
+    [10722, "Становясь волшебницей", "Gushing over Magical Girls", 10],
+    [8828, "Счастливая звезда", "Lucky Star", 10],
+    [1463, "Твоё имя", "Your Name.", 10],
+    [1444, "ТораДора!", "Toradora!", 0],
+    [2020, "Форма голоса", "A Silent Voice", 10],
+    [5466, "Эта фарфоровая кукла влюбилась", "My Dress-Up Darling", 10],
+    [10235, "Эта фарфоровая кукла влюбилась 2", "My Dress-Up Darling 2", 10, 1],
+    [357, "Этот глупый свин не понимает мечту девочки-зайки", "Rascal Does Not Dream of Bunny Girl Senpai", 10],
+    [359, "Этот глупый свин не понимает мечту девочки-мечтательницы", "Rascal Does Not Dream of a Dreaming Girl", 10],
+    [10962, "Этот глупый свин не понимает мечту девушки с рюкзаком", "Rascal Does Not Dream of a Knapsack Kid", 10],
+    [11457, "Этот глупый свин не понимает мечту Санта-Клауса", "Rascal Does Not Dream of Santa Claus", 10],
+    [358, "Этот глупый свин не понимает мечту сестры на прогулке", "Rascal Does Not Dream of a Sister Venturing Out", 10],
+    [20353, "Я подружился со второй самой симпатичной девушкой в классе", "I Made Friends with the Second Prettiest Girl in My Class", 10],
+    [1638, "Я хочу съесть твою поджелудочную", "I Want to Eat Your Pancreas", 10]
   ];
-  const POSTERS = 48;
+  const POSTERS = 48; // у первых 48 строк обложка есть в самом файле (.poster в CSS)
+  const known = new Map(saved.map((a, i) => [a[0], { en: a[2], i }]));
+  let anime = saved.map(([id, ru, , score, fav]) => ({ id, ru, score, fav: !!fav }));
+  try {
+    const old = JSON.parse(localStorage.getItem('owhed-anime'));
+    if (Array.isArray(old) && old.length) anime = old;
+  } catch (e) {}
   let allAnime = false;
   const showAnime = () => {
-    const list = anime.map((a, i) => ({ ru: a[0], en: a[1], score: a[2], fav: a[3], i }))
-      .sort((a, b) => (b.fav || 0) - (a.fav || 0) || b.score - a.score || a.i - b.i);
-    $('animeList').innerHTML = (allAnime ? list : list.slice(0, 10)).map(a => `
-      <li class="flex items-center gap-4 border-b border-edge px-2 py-2.5">
-        ${a.i < POSTERS ? `<span class="poster" style="background-position:${-33 * a.i}px 0"></span>` : '<span class="grid h-[46px] w-[33px] shrink-0 place-items-center"><i data-lucide="tv" class="size-5 text-soft"></i></span>'}
-        <span class="min-w-0 grow text-[15px] font-medium leading-snug">${lang === 'en' && a.en || a.ru}</span>
-        ${a.fav ? `<i data-lucide="heart" class="size-4 shrink-0 fill-current text-coral"></i><span class="sr-only">${t('любимое')}</span>` : ''}
-        ${a.score ? `<span class="flex w-11 shrink-0 items-center justify-end gap-1.5 font-semibold"><i data-lucide="star" class="size-4 fill-current text-accent"></i>${a.score}</span>` : ''}
-      </li>`).join('');
+    const list = [...anime].sort((a, b) => b.fav - a.fav || b.score - a.score);
+    const make = (tag, cls, text = '') => { const el = document.createElement(tag); el.className = cls; el.textContent = text; return el; };
+    const icon = (name, cls) => { const el = make('i', cls); el.dataset.lucide = name; return el; };
+    $('animeList').replaceChildren(...(allAnime ? list : list.slice(0, 10)).map(a => {
+      const li = make('li', 'flex items-center gap-4 border-b border-edge px-2 py-2.5');
+      const k = known.get(a.id);
+      const cover = make('span', 'poster grid place-items-center overflow-hidden');
+      if (k && k.i < POSTERS) cover.style.backgroundPosition = -33 * k.i + 'px 0';
+      else { cover.style.backgroundImage = 'none'; cover.append(icon('tv', 'size-5 text-soft [grid-area:1/1]')); }
+      if (a.poster) { // чёткая обложка с YummyAnime ложится поверх запасной
+        const img = make('img', 'h-[46px] w-[33px] object-cover [grid-area:1/1]');
+        img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+        img.onerror = () => img.remove();
+        img.src = a.poster;
+        cover.append(img);
+      }
+      li.append(cover, make('span', 'min-w-0 grow text-[15px] font-medium leading-snug', lang === 'en' && k?.en || a.ru));
+      if (a.fav) li.append(icon('heart', 'size-4 shrink-0 fill-current text-coral'), make('span', 'sr-only', t('любимое')));
+      if (a.score) {
+        const score = make('span', 'flex w-11 shrink-0 items-center justify-end gap-1.5 font-semibold');
+        score.append(icon('star', 'size-4 fill-current text-accent'), a.score);
+        li.append(score);
+      }
+      return li;
+    }));
+    $('animeMore').hidden = anime.length <= 10;
     $('animeMore').textContent = allAnime ? t('Свернуть') : `${t('Показать все')} (${anime.length})`;
     $('animeMore').setAttribute('aria-expanded', allAnime);
     drawIcons();
@@ -546,12 +574,27 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     showAnime();
     if (!allAnime) $('anime').scrollIntoView();
   };
+  const loadAnime = async () => {
+    try {
+      const res = await fetch(`https://api.yani.tv/users/${YUMMY_USER}/lists/2`); // 2 = «Просмотрено»
+      if (!res.ok) throw new Error(res.status);
+      const list = (await res.json()).response.map(x => ({
+        id: x.anime_id, ru: x.title, score: x.user?.rating || 0, fav: !!x.user?.list?.is_fav,
+        poster: x.poster?.medium ? new URL(x.poster.medium, 'https://static.yani.tv').href : ''
+      }));
+      if (!list.length) return;
+      anime = list;
+      showAnime();
+      try { localStorage.setItem('owhed-anime', JSON.stringify(list)); } catch (e) {}
+    } catch (e) { /* остаётся последний известный список */ }
+  };
 
   /* ---------- Переключатель языка ---------- */
   const applyLang = () => { translatePage(); labelMode(); showLinks(); startChat(); showAnime(); };
   applyLang();
   note('Загружаю список с GitHub…');
   loadRepos();
+  loadAnime();
   $('lang').onclick = () => {
     lang = lang === 'ru' ? 'en' : 'ru';
     try { localStorage.setItem('owhed-lang', lang); } catch (e) {}
