@@ -122,10 +122,13 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
 <header class="sticky top-3 z-20 mx-auto w-[calc(100%-24px)] max-w-6xl">
   <div class="glass flex items-center justify-between rounded-full py-2 pl-6 pr-2">
     <a class="font-display text-lg font-bold" href="#home">Owhed</a>
+    <div class="flex gap-2">
+      <button class="btn btn-glass size-11 cursor-pointer rounded-full border border-edge text-[15px] font-semibold" id="lang" type="button" aria-label="Switch to English">EN</button>
     <button class="btn btn-glass grid size-11 cursor-pointer place-items-center rounded-full border border-edge" id="mode" type="button" aria-label="Включить светлую тему">
       <span class="i-sun"><i data-lucide="sun" class="size-5"></i></span>
       <span class="i-moon"><i data-lucide="moon" class="size-5"></i></span>
     </button>
+    </div>
   </div>
 </header>
 
@@ -226,7 +229,7 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
       </div>
       <div class="p-5">
         <h3 class="font-display text-2xl font-semibold">kx7</h3>
-        <p class="mt-2 text-soft">Мой проект. Создал его с помощью Claude Code.</p>
+        <p class="mt-2 text-soft">Неофициальный клиент Telegram в стиле Discord для Android и iPhone. Украшения профиля, статистика музыки и 20 цветовых тем. Создал его с помощью Claude Code.</p>
         <a class="btn btn-glass mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-edge px-5 font-semibold" href="https://github.com/Owhed/kx7" target="_blank" rel="noopener"><i data-lucide="github" class="size-5"></i>Открыть на GitHub</a>
       </div>
     </article>
@@ -281,9 +284,67 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- Язык ----------
+     Весь английский текст сайта здесь: слева русская строка, справа перевод.
+     Если меняешь русский текст на странице, поменяй и строку слева. */
+  const EN = {
+    'Тимур (Owhed), фронтенд-разработчик': 'Timur (Owhed), frontend developer',
+    'Обо мне': 'About', 'Проекты': 'Projects', 'Контакты': 'Contact', 'Разделы': 'Sections',
+    'Включить светлую тему': 'Switch to light theme', 'Включить тёмную тему': 'Switch to dark theme',
+    'Привет, я Тимур': 'Hi, I’m Timur',
+    'Фронтенд-разработчик': 'Frontend developer',
+    'Многие знают меня как Owhed (Овхед)': 'Many people know me as Owhed',
+    'Написать в Telegram': 'Message on Telegram', 'Смотреть проекты': 'See projects',
+    'Здесь будет фото Тимура': 'Timur’s photo will be here', 'Фото Тимура': 'Photo of Timur',
+    'Обо мне и навыки': 'About me and skills',
+    'Я пришёл к программированию от скуки. Оно мне очень понравилось.': 'I got into programming out of boredom. I ended up really liking it.',
+    'Бот-визитка': 'Business card bot', 'Пример бота прямо на странице': 'A sample bot right on the page', 'Чат с ботом': 'Chat with the bot',
+    'Сделаю бота под твою задачу.': 'I’ll build a bot for your task.', 'Сделаю бота и на Rust.': 'I build bots in Rust too.',
+    'Фронтенд': 'Frontend', 'Сайты и интерфейсы, которые открываются в браузере.': 'Websites and interfaces that run in the browser.',
+    'Что дальше': 'What’s next', 'Планирую развиваться в программировании.': 'I plan to keep growing as a programmer.',
+    'Неофициальный клиент Telegram в стиле Discord для Android и iPhone. Украшения профиля, статистика музыки и 20 цветовых тем. Создал его с помощью Claude Code.':
+      'An unofficial Telegram client with a Discord look for Android and iPhone. Profile decorations, music statistics and 20 color themes. I made it with Claude Code.',
+    'Открыть на GitHub': 'Open on GitHub', 'Скоро выйдет': 'Coming soon',
+    'Репозитории на GitHub': 'GitHub repositories', 'Новые публичные появляются здесь сами': 'New public ones show up here automatically',
+    'Загружаю список с GitHub…': 'Loading the list from GitHub…',
+    'Публичных репозиториев пока нет.': 'No public repositories yet.',
+    'GitHub сейчас не ответил, это последний сохранённый список. Полный список есть в профиле на GitHub.': 'GitHub didn’t respond, so this is the last saved list. The full list is on the GitHub profile.',
+    'Без описания': 'No description', 'Обновлён': 'Updated',
+    'Напиши мне': 'Get in touch', 'Скопировать Email': 'Copy email', 'Мой бот': 'My bot',
+    'Email скопирован': 'Email copied', 'Не удалось скопировать. Адрес:': 'Couldn’t copy. The address:',
+    'Тимур, Owhed': 'Timur, Owhed',
+    'Привет! Нажми на кнопку, и я отвечу.': 'Hi! Press a button and I’ll answer.',
+    'Кто ты?': 'Who are you?', 'Что умеешь?': 'What can you do?', 'Как связаться?': 'How to reach you?',
+    'Я бот Тимура. Он фронтенд-разработчик, многие знают его как Owhed.': 'I’m Timur’s bot. He is a frontend developer, and many people know him as Owhed.',
+    'Тимур сделает бота на Python или Rust.\nА ещё он занимается фронтендом.': 'Timur can build you a bot in Python or Rust.\nHe also does frontend.',
+    'kx7: клиент Telegram в стиле Discord.\nAsphalt 8 3.5.0j: скоро выйдет.': 'kx7: a Telegram client with a Discord look.\nAsphalt 8 3.5.0j: coming soon.',
+    'Telegram: @owhed\nПочта: timurumurzakov64@gmail.com': 'Telegram: @owhed\nEmail: timurumurzakov64@gmail.com'
+  };
+  let lang = 'ru';
+  try { if (localStorage.getItem('owhed-lang') === 'en') lang = 'en'; } catch (e) {}
+  const t = ru => lang === 'en' ? EN[ru] ?? ru : ru;
+  const clean = text => text.replace(/\s+/g, ' ').trim();
+
+  // Запоминаем русские тексты страницы, чтобы переключать язык туда и обратно
+  const texts = [], labels = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const n = walker.currentNode;
+    if (/[а-яё]/i.test(n.data) && !n.parentElement.closest('script, #repoNote')) texts.push([n, n.data]);
+  }
+  document.querySelectorAll('[aria-label]').forEach(el => labels.push([el, el.getAttribute('aria-label')]));
+  const translatePage = () => {
+    root.lang = lang;
+    document.title = t('Тимур (Owhed), фронтенд-разработчик');
+    texts.forEach(([n, ru]) => { n.data = lang === 'ru' ? ru : ru.match(/^\s*/)[0] + t(clean(ru)); });
+    labels.forEach(([el, ru]) => el.setAttribute('aria-label', t(ru)));
+    $('lang').textContent = lang === 'ru' ? 'EN' : 'RU';
+    $('lang').setAttribute('aria-label', lang === 'ru' ? 'Switch to English' : 'Переключить на русский');
+  };
+
   /* ---------- Тема ---------- */
   const labelMode = () => $('mode').setAttribute('aria-label',
-    root.dataset.mode === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
+    t(root.dataset.mode === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'));
   labelMode();
   const drawIcons = () => window.lucide?.createIcons({ attrs: { 'aria-hidden': 'true' } });
   $('mode').onclick = () => {
@@ -296,7 +357,7 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
   const photo = $('photo');
   if (photo.dataset.photo) {
     const img = new Image();
-    img.alt = 'Фото Тимура';
+    img.alt = t('Фото Тимура');
     // Если ссылка не открылась, заглушка остаётся на месте
     img.onload = () => photo.replaceChildren(img);
     img.src = photo.dataset.photo;
@@ -311,16 +372,16 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     ['music-2', 'TikTok', '@owhed_off', 'https://www.tiktok.com/@owhed_off'],
     ['twitch', 'Twitch', 'owhed_', 'https://www.twitch.tv/owhed_']
   ];
-  $('links').innerHTML = links.map(([icon, name, nick, url]) => `
+  const showLinks = () => $('links').innerHTML = links.map(([icon, name, nick, url]) => `
     <li><a class="btn btn-glass flex items-center gap-4 rounded-2xl border border-edge px-4 py-3.5" href="${url}" target="_blank" rel="noopener">
       <i data-lucide="${icon}" class="size-6 shrink-0 text-accent"></i>
-      <span class="leading-snug"><b class="block font-semibold">${name}</b><span class="text-[15px] text-soft">${nick}</span></span></a></li>`).join('');
+      <span class="leading-snug"><b class="block font-semibold">${t(name)}</b><span class="text-[15px] text-soft">${nick}</span></span></a></li>`).join('');
 
   /* ---------- Бот-визитка: ответы можно менять здесь ---------- */
   const answers = {
     'Кто ты?': 'Я бот Тимура. Он фронтенд-разработчик, многие знают его как Owhed.',
     'Что умеешь?': 'Тимур сделает бота на Python или Rust.\nА ещё он занимается фронтендом.',
-    'Проекты': 'kx7: создан с помощью Claude Code.\nAsphalt 8 3.5.0j: скоро выйдет.',
+    'Проекты': 'kx7: клиент Telegram в стиле Discord.\nAsphalt 8 3.5.0j: скоро выйдет.',
     'Как связаться?': 'Telegram: @owhed\nПочта: timurumurzakov64@gmail.com'
   };
   const say = (text, me) => {
@@ -330,15 +391,21 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     $('log').append(p);
     $('log').scrollTop = $('log').scrollHeight;
   };
-  say('Привет! Нажми на кнопку, и я отвечу.');
-  for (const q in answers) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = q;
-    b.className = 'btn btn-glass min-h-12 cursor-pointer rounded-2xl border border-edge px-2 text-[15px] font-medium leading-tight';
-    b.onclick = () => { say(q, true); setTimeout(say, 450, answers[q]); };
-    $('keys').append(b);
-  }
+  let typing;
+  const startChat = () => {
+    clearTimeout(typing);
+    $('log').replaceChildren();
+    $('keys').replaceChildren();
+    say(t('Привет! Нажми на кнопку, и я отвечу.'));
+    for (const q in answers) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = t(q);
+      b.className = 'btn btn-glass min-h-12 cursor-pointer rounded-2xl border border-edge px-2 text-[15px] font-medium leading-tight';
+      b.onclick = () => { say(t(q), true); typing = setTimeout(() => say(t(answers[q])), 450); };
+      $('keys').append(b);
+    }
+  };
 
   /* ---------- Репозитории GitHub ----------
      При каждом открытии сайт сам запрашивает публичные репозитории.
@@ -350,7 +417,10 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     { name: 'owhed.github.io', html_url: 'https://github.com/Owhed/owhed.github.io' },
     { name: 'kx7', html_url: 'https://github.com/Owhed/kx7' }
   ];
+  let shown = [], noteText = '';
+  const note = ru => { noteText = ru; $('repoNote').textContent = t(ru); };
   const showRepos = list => {
+    shown = list;
     $('repos').replaceChildren(...list.map(r => {
       const li = document.createElement('li'), a = document.createElement('a');
       a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
@@ -360,8 +430,8 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
       icon.dataset.lucide = 'folder-git-2'; icon.setAttribute('class', 'size-7 text-accent');
       a.append(icon);
       add('b', 'mt-6 text-xl font-semibold [overflow-wrap:anywhere]', r.name);
-      add('span', 'mt-1 text-soft [overflow-wrap:anywhere]', [r.description, r.language].filter(Boolean).join(', ') || 'Без описания');
-      if (r.pushed_at) add('span', 'mt-auto pt-6 text-[15px] text-soft', 'Обновлён ' + new Date(r.pushed_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }));
+      add('span', 'mt-1 text-soft [overflow-wrap:anywhere]', [r.description, r.language].filter(Boolean).join(', ') || t('Без описания'));
+      if (r.pushed_at) add('span', 'mt-auto pt-6 text-[15px] text-soft', t('Обновлён') + ' ' + new Date(r.pushed_at).toLocaleDateString(lang === 'en' ? 'en-US' : 'ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }));
       li.append(a);
       return li;
     }));
@@ -372,7 +442,7 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     try { cache = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     if (!Array.isArray(cache?.list)) cache = null;
     showRepos(cache ? cache.list : savedList);
-    if (cache && Date.now() - cache.time < FRESH) { $('repoNote').textContent = ''; return; }
+    if (cache && Date.now() - cache.time < FRESH) { note(''); return; }
     try {
       const list = [];
       for (let page = 1; ; page++) {
@@ -383,13 +453,25 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
         if (part.length < 100) break;
       }
       showRepos(list);
-      $('repoNote').textContent = list.length ? '' : 'Публичных репозиториев пока нет.';
+      note(list.length ? '' : 'Публичных репозиториев пока нет.');
       try { localStorage.setItem(KEY, JSON.stringify({ time: Date.now(), list })); } catch (e) {}
     } catch (e) {
-      $('repoNote').textContent = 'GitHub сейчас не ответил, это последний сохранённый список. Полный список есть в профиле на GitHub.';
+      note('GitHub сейчас не ответил, это последний сохранённый список. Полный список есть в профиле на GitHub.');
     }
   };
+
+  /* ---------- Переключатель языка ---------- */
+  const applyLang = () => { translatePage(); labelMode(); showLinks(); startChat(); };
+  applyLang();
+  note('Загружаю список с GitHub…');
   loadRepos();
+  $('lang').onclick = () => {
+    lang = lang === 'ru' ? 'en' : 'ru';
+    try { localStorage.setItem('owhed-lang', lang); } catch (e) {}
+    applyLang();
+    note(noteText);
+    showRepos(shown);
+  };
 
   /* ---------- Копирование email ---------- */
   let timer;
@@ -410,7 +492,7 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
       try { ok = document.execCommand('copy'); } catch (e2) {}
       t.remove(); $('copy').focus();
     }
-    toast(ok ? 'Email скопирован' : 'Не удалось скопировать. Адрес: ' + mail);
+    toast(ok ? t('Email скопирован') : t('Не удалось скопировать. Адрес:') + ' ' + mail);
   };
 
   /* ---------- Появление блоков ---------- */
