@@ -8,200 +8,107 @@
 <meta property="og:title" content="Тимур (Owhed), фронтенд-разработчик">
 <meta property="og:description" content="Фронтенд, боты на Python и Rust, проекты и контакты.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1236'/%3E%3Ccircle cx='10' cy='15' r='6' fill='%23ffc42e'/%3E%3Ccircle cx='22' cy='15' r='6' fill='%23ffc42e'/%3E%3Ccircle cx='10' cy='15' r='2.6' fill='%230a1236'/%3E%3Ccircle cx='22' cy='15' r='2.6' fill='%230a1236'/%3E%3Cpath d='M13 21h6l-3 5z' fill='%23ff6a4d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a1236'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23ffc42e' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 
 <script>
   // Тема: по умолчанию тёмная; выбор посетителя запоминается.
-  // Стоит в <head>, чтобы страница не мигала при загрузке.
   try { if (localStorage.getItem('owhed-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch (e) {}
   document.documentElement.classList.add('js');
 </script>
 
+<!-- Tailwind CSS через CDN (версия закреплена, чтобы сайт не сломался при обновлении) -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13/dist/index.global.js"></script>
+<style type="text/tailwindcss">
+  @theme inline {
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-display: "Unbounded", "Arial Black", sans-serif;
+    --color-ink: var(--ink);
+    --color-soft: var(--soft);
+    --color-accent: var(--accent);
+    --color-edge: var(--edge);
+    --color-navy: #0a1236;
+    --color-gold: #ffc42e;
+    --color-coral: #ff6a4d;
+  }
+</style>
+
 <style>
-/* ---------- Цвета: меняй здесь ---------- */
-:root {
-  --navy: #0a1236;
-  --gold: #ffc42e;
-  --coral: #ff6a4d;
-}
+/* ---------- Цвета тем: меняй здесь ---------- */
 [data-mode="dark"] {
   color-scheme: dark;
-  --bg: #0a1236;      --ink: #f6f3ff;      --soft: #b4bde6;
-  --panel: #141f57;   --line: #2c3a80;     --accent: #ffc42e;
-  --hero: #0a1236;    --hero-ink: #f6f3ff; --disc: #ffc42e;
-  --band: #ffc42e;    --band-ink: #0a1236;
+  --bg: #0a1236;   --ink: #f6f3ff;   --soft: #b4bde6;   --accent: #ffc42e;
+  --glass: rgba(255,255,255,.055);   --edge: rgba(255,255,255,.1);
+  --glow1: rgba(255,196,46,.34);     --glow2: rgba(64,98,255,.5);   --glow3: rgba(255,106,77,.24);
+  --shine: #ffc42e;
 }
 [data-mode="light"] {
   color-scheme: light;
-  --bg: #ffffff;      --ink: #0a1236;      --soft: #48528a;
-  --panel: #e9edff;   --line: #c3ccf5;     --accent: #2540b8;
-  --hero: #ffc42e;    --hero-ink: #0a1236; --disc: #ffffff;
-  --band: #0a1236;    --band-ink: #ffc42e;
+  --bg: #f4f6ff;   --ink: #0a1236;   --soft: #48528a;   --accent: #2540b8;
+  --glass: rgba(255,255,255,.62);    --edge: rgba(10,18,54,.12);
+  --glow1: rgba(255,196,46,.6);      --glow2: rgba(120,146,255,.42); --glow3: rgba(255,106,77,.26);
+  --shine: #2540b8;
 }
+html { scroll-behavior: smooth; scroll-padding-top: 104px; }
+body { background: var(--bg); color: var(--ink); overflow-x: clip; transition: background-color .5s, color .5s; }
+:focus-visible { outline: 3px solid var(--coral, #ff6a4d); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; }
 
-/* ---------- База ---------- */
-* { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-body {
-  margin: 0; overflow-x: clip;
-  background: var(--bg); color: var(--ink);
-  font: 17px/1.6 "Golos Text", system-ui, sans-serif;
-  transition: background-color .4s, color .4s;
-}
-h1, h2, h3, p, ul { margin: 0; }
-ul { padding: 0; list-style: none; }
-h1, h2, h3, .statement { font-family: "Dela Gothic One", "Arial Black", sans-serif; font-weight: 400; line-height: 1.1; text-wrap: balance; }
-h2 { font-size: clamp(32px, 5vw, 52px); }
-h3 { font-size: clamp(22px, 2.6vw, 28px); }
-a { color: inherit; text-underline-offset: .2em; }
-button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
-.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
-.section { padding-block: clamp(72px, 10vw, 128px); }
-.soft { color: var(--soft); }
+/* ---------- Фоновое свечение ---------- */
+.glow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.glow i { position: absolute; width: 85vmax; height: 85vmax; border-radius: 50%; will-change: transform; }
+.glow i:nth-child(1) { top: -38vmax; right: -24vmax; background: radial-gradient(closest-side, var(--glow1), transparent); }
+.glow i:nth-child(2) { top: 5vmax; left: -42vmax; background: radial-gradient(closest-side, var(--glow2), transparent); }
+.glow i:nth-child(3) { bottom: -50vmax; right: -8vmax; background: radial-gradient(closest-side, var(--glow3), transparent); }
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 52px; padding: 12px 26px; border-radius: 14px;
-  border: 2px solid currentColor; background: none;
-  font-weight: 600; text-decoration: none;
-  transition: transform .2s, background-color .2s, color .2s;
+/* ---------- Стекло и подсветка рамки за курсором ---------- */
+.glass {
+  position: relative; background: var(--glass); border: 1px solid var(--edge);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
 }
-.btn:hover { transform: translateY(-3px); }
-.btn:active { transform: none; }
-.btn.fill { background: var(--coral); border-color: var(--coral); color: var(--navy); }
+.card { border-radius: 28px; }
+header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, transparent); }
+@media (min-width: 768px) { nav.glass { background: none; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+.card::before {
+  content: ""; position: absolute; inset: -1px; z-index: 1; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), var(--shine), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0; transition: opacity .35s;
+}
+.card:hover::before, .card:focus-within::before { opacity: 1; }
+.card, .reveal { transition: opacity .8s var(--d, 0s), transform .8s var(--d, 0s) cubic-bezier(.2,.8,.2,1), translate .4s cubic-bezier(.2,.8,.2,1), background-color .4s, border-color .4s; }
+@media (hover: hover) { .lift:hover { translate: 0 -6px; } }
 
-/* ---------- Шапка ---------- */
-.top {
-  position: sticky; top: 0; z-index: 10;
-  background: var(--hero); color: var(--hero-ink);
-  transition: background-color .4s, color .4s;
-}
-.top .wrap { display: flex; align-items: center; gap: 8px 28px; min-height: 72px; }
-.logo { font-family: "Dela Gothic One", sans-serif; font-size: 22px; text-decoration: none; margin-right: auto; }
-.top nav { display: flex; gap: 24px; }
-.top nav a { padding-block: 10px; text-decoration: none; font-weight: 500; }
-.top nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
-.mode { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid currentColor; background: none; transition: transform .4s; }
-.mode:hover { transform: rotate(30deg); }
-.mode svg { width: 22px; height: 22px; }
+/* ---------- Кнопки ---------- */
+.btn { transition: translate .3s cubic-bezier(.2,.8,.2,1), scale .2s, background-color .25s, border-color .25s, box-shadow .25s; }
+.btn:active { scale: .96; }
+.btn-gold { background: #ffc42e; color: #0a1236; box-shadow: 0 10px 34px -10px rgba(255,196,46,.75); }
+.btn-gold:hover { background: #ffd261; box-shadow: 0 14px 44px -8px rgba(255,196,46,.95); }
+.btn-glass:hover { border-color: var(--accent); }
 [data-mode="dark"] .i-moon, [data-mode="light"] .i-sun { display: none; }
 
-/* ---------- Первый экран ---------- */
-.hero { position: relative; background: var(--hero); color: var(--hero-ink); overflow: hidden; transition: background-color .4s, color .4s; }
-.hero .wrap {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 32px; align-items: center; min-height: min(760px, 100svh - 72px);
-}
-.hero h1 { font-size: clamp(44px, 7.4vw, 100px); line-height: 1.12; }
-.hero .btn:not(.fill) { background: var(--hero); }
-.role { margin-top: 24px; font-size: clamp(20px, 2.2vw, 27px); font-weight: 600; line-height: 1.3; }
-.aka { margin-top: 8px; max-width: 34ch; font-size: 19px; }
-.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-.stars { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; transition: opacity .4s; }
-[data-mode="light"] .stars { opacity: 0; }
-.portrait { position: relative; align-self: end; margin: 0; }
-.portrait::before {
-  content: ""; position: absolute; left: 50%; bottom: 6%; width: 96%; aspect-ratio: 1;
-  translate: -50% 0; border-radius: 50%; background: var(--disc);
-  transition: background-color .4s; animation: rise 1.1s cubic-bezier(.2, .8, .2, 1) both;
-}
-.portrait svg { position: relative; display: block; width: 84%; margin: 40px auto 0; animation: rise 1.1s .15s cubic-bezier(.2, .8, .2, 1) both; }
-.portrait img { position: relative; display: block; width: 90%; aspect-ratio: 1; margin: 24px auto 48px; border-radius: 50%; object-fit: cover; }
-.portrait.has-photo { align-self: center; }
-.portrait.has-photo svg, .portrait.has-photo::before { display: none; }
-.portrait.has-photo img { border: 12px solid var(--disc); }
-.lids { transform: scaleY(0); transform-origin: 0 150px; animation: blink 6s 2s infinite; }
-@keyframes rise { from { transform: translateY(45%); } }
-@keyframes blink { 0%, 95%, 100% { transform: scaleY(0); } 97.5% { transform: scaleY(1); } }
+/* ---------- Рамка для фото ---------- */
+.frame { perspective: 1000px; }
+.tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .3s ease-out; }
+.photo { background: linear-gradient(150deg, #ffd769, #ffc42e 42%, #ff6a4d); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
 
-/* ---------- Обо мне ---------- */
-.band { background: var(--band); color: var(--band-ink); transition: background-color .4s, color .4s; }
-.band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 24px 48px; }
-.band h2 { font-size: 24px; padding-top: .35em; }
-.statement { font-size: clamp(21px, 2.2vw + 16px, 54px); line-height: 1.18; }
-
-/* ---------- Услуги ---------- */
-.skills { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px 80px; align-items: center; }
-.services { margin-top: 40px; }
-.services li { padding-block: 24px; border-top: 2px solid var(--line); }
-.services p { margin-top: 6px; color: var(--soft); }
-.chat { background: var(--panel); border-radius: 28px; overflow: hidden; }
-.chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 2px solid var(--line); font-weight: 600; }
-.chat-head svg { width: 42px; height: 42px; flex: none; }
-.chat-head small { display: block; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--soft); }
-.log { height: 310px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-.msg { max-width: 86%; padding: 10px 16px; border-radius: 18px 18px 18px 4px; background: var(--bg); white-space: pre-line; line-height: 1.45; animation: pop .25s both; }
+/* ---------- Чат ---------- */
+.msg { max-width: 86%; padding: 10px 16px; border-radius: 18px 18px 18px 5px; background: var(--glass); border: 1px solid var(--edge); white-space: pre-line; line-height: 1.45; overflow-wrap: anywhere; animation: pop .3s both; }
 .msg:first-child { margin-top: auto; }
-.msg.me { align-self: flex-end; border-radius: 18px 18px 4px 18px; background: var(--gold); color: var(--navy); font-weight: 500; }
+.msg.me { align-self: flex-end; border-radius: 18px 18px 5px 18px; background: #ffc42e; border-color: transparent; color: #0a1236; font-weight: 500; }
 @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.96); } }
-.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 20px 20px; }
-.keys button { min-height: 46px; border-radius: 12px; border: 2px solid var(--line); background: none; font-weight: 500; transition: border-color .2s; }
-.keys button:hover { border-color: var(--accent); }
 
-/* ---------- Проекты ---------- */
-.projects { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; margin-top: 44px; }
-.project { display: flex; flex-direction: column; background: var(--panel); border-radius: 28px; overflow: hidden; }
-.cover { height: clamp(210px, 27vw, 320px); overflow: hidden; }
-.cover svg { display: block; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-.project:hover .cover svg { transform: scale(1.06); }
-.info { display: flex; flex-direction: column; flex: 1; align-items: flex-start; gap: 10px; padding: 26px 28px 30px; }
-.info a { margin-top: auto; padding-top: 8px; font-weight: 600; color: var(--accent); }
-.soon { padding: 4px 14px; border-radius: 99px; background: var(--coral); color: var(--navy); font-weight: 600; font-size: 15px; }
-
-.repos-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 32px; margin-top: 88px; }
-.repos-head h3 { font-size: clamp(26px, 3.4vw, 36px); }
-.repos { margin-top: 24px; border-bottom: 2px solid var(--line); }
-.repos a {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 4px 28px; align-items: baseline;
-  padding: 20px 0; border-top: 2px solid var(--line); text-decoration: none;
-  transition: padding .25s, background-color .25s, color .25s;
-}
-.repos a:hover { padding-inline: 20px; background: var(--gold); color: var(--navy); }
-.repos a:hover span { color: inherit; }
-.repos b { font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
-.repos span { color: var(--soft); overflow-wrap: anywhere; }
-.repo-note { margin-top: 16px; font-size: 15px; color: var(--soft); }
-
-/* ---------- Контакты ---------- */
-.contacts { background: var(--panel); }
-.contacts .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px 80px; }
-.contacts h2 { font-size: clamp(38px, 6.4vw, 76px); }
-.mail { display: inline-block; margin-top: 28px; font-size: clamp(17px, 2.2vw, 24px); font-weight: 600; overflow-wrap: anywhere; }
-.links a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 15px 0; border-bottom: 2px solid var(--line); text-decoration: none; font-weight: 600; transition: color .2s, padding .2s; }
-.links a:hover { color: var(--accent); padding-left: 10px; }
-.links span { font-weight: 400; color: var(--soft); }
-footer { padding-block: 28px; font-size: 15px; background: var(--panel); color: var(--soft); }
-
-/* ---------- Уведомление ---------- */
-.toast {
-  position: fixed; left: 50%; bottom: 28px; z-index: 20; width: max-content; max-width: calc(100% - 40px);
-  padding: 14px 24px; border-radius: 14px; background: var(--gold); color: var(--navy);
-  border: 2px solid var(--navy); font-weight: 600; overflow-wrap: anywhere;
-  transform: translate(-50%, 160%); visibility: hidden; transition: transform .35s cubic-bezier(.2, 1.3, .4, 1), visibility .35s;
-}
+.toast { transform: translate(-50%, 260%); visibility: hidden; transition: transform .4s cubic-bezier(.2,1.3,.4,1), visibility .4s; }
 .toast.on { transform: translate(-50%, 0); visibility: visible; }
 
 /* ---------- Появление при прокрутке ---------- */
-.js .reveal { opacity: 0; transform: translateY(36px); transition: opacity .7s, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.js .reveal { opacity: 0; transform: translateY(40px); }
 .js .reveal.in { opacity: 1; transform: none; }
-
-/* ---------- Планшеты и телефоны ---------- */
-@media (max-width: 860px) {
-  .skills, .projects, .contacts .wrap, .band .wrap { grid-template-columns: minmax(0, 1fr); }
-  .band h2 { padding: 0; }
-}
-@media (max-width: 700px) {
-  html { scroll-padding-top: 120px; }
-  .top .wrap { flex-wrap: wrap; padding-block: 10px 4px; }
-  .top nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 15px; }
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 32px; min-height: 0; }
-  .portrait { width: min(100%, 380px); margin: 28px auto 0; }
-  .repos a { grid-template-columns: minmax(0, 1fr); }
-}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -209,170 +116,164 @@ footer { padding-block: 28px; font-size: 15px; background: var(--panel); color: 
 }
 </style>
 </head>
-<body>
+<body class="font-sans text-[17px] leading-relaxed antialiased pb-24 md:pb-0">
+<div class="glow" aria-hidden="true"><i data-speed=".12"></i><i data-speed="-.08"></i><i data-speed=".05"></i></div>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#home">Owhed</a>
-    <nav aria-label="Разделы">
-      <a href="#about">Обо мне</a>
-      <a href="#skills">Услуги</a>
-      <a href="#projects">Проекты</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-    <button class="mode" id="mode" type="button" aria-label="Включить светлую тему">
-      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z"/></svg>
+<header class="sticky top-3 z-20 mx-auto w-[calc(100%-24px)] max-w-6xl">
+  <div class="glass flex items-center justify-between rounded-full py-2 pl-6 pr-2">
+    <a class="font-display text-lg font-bold" href="#home">Owhed</a>
+    <button class="btn btn-glass grid size-11 cursor-pointer place-items-center rounded-full border border-edge" id="mode" type="button" aria-label="Включить светлую тему">
+      <span class="i-sun"><i data-lucide="sun" class="size-5"></i></span>
+      <span class="i-moon"><i data-lucide="moon" class="size-5"></i></span>
     </button>
   </div>
 </header>
 
-<main>
-<section class="hero" id="home">
-  <svg class="stars" id="stars" aria-hidden="true"></svg>
-  <div class="wrap">
+<!-- На компьютере меню стоит по центру шапки, на телефоне внизу экрана -->
+<nav aria-label="Разделы" style="position:fixed" class="glass inset-x-3 bottom-3 z-30 grid grid-cols-4 rounded-3xl p-1.5 text-[13px] font-medium md:inset-x-auto md:bottom-auto md:left-1/2 md:top-[21px] md:flex md:-translate-x-1/2 md:gap-1 md:rounded-full md:!border-0 md:!bg-transparent md:p-0 md:text-[15px]">
+  <a class="btn flex flex-col items-center gap-1 rounded-2xl py-2 hover:bg-edge md:rounded-full md:px-4 md:py-2.5" href="#about"><i data-lucide="user-round" class="size-5 md:hidden"></i>Обо мне</a>
+  <a class="btn flex flex-col items-center gap-1 rounded-2xl py-2 hover:bg-edge md:rounded-full md:px-4 md:py-2.5" href="#projects"><i data-lucide="layers" class="size-5 md:hidden"></i>Проекты</a>
+  <a class="btn flex flex-col items-center gap-1 rounded-2xl py-2 hover:bg-edge md:rounded-full md:px-4 md:py-2.5" href="#github"><i data-lucide="github" class="size-5 md:hidden"></i>GitHub</a>
+  <a class="btn flex flex-col items-center gap-1 rounded-2xl py-2 hover:bg-edge md:rounded-full md:px-4 md:py-2.5" href="#contacts"><i data-lucide="send" class="size-5 md:hidden"></i>Контакты</a>
+</nav>
+
+<main class="mx-auto w-[calc(100%-40px)] max-w-6xl">
+
+<section id="home" class="grid items-center gap-14 pb-24 pt-16 md:min-h-[calc(100svh-90px)] md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:py-16">
+  <div class="reveal">
+    <h1 class="font-display text-[clamp(38px,6.2vw,80px)] font-bold leading-[1.08] tracking-tight">Привет, я&nbsp;Тимур</h1>
+    <p class="mt-7 text-xl font-semibold md:text-2xl">Фронтенд-разработчик</p>
+    <p class="mt-2 text-lg text-soft">Многие знают меня как Owhed (Овхед)</p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a class="btn btn-gold magnet inline-flex min-h-13 items-center gap-2.5 rounded-full px-7 font-semibold" href="https://t.me/owhed" target="_blank" rel="noopener"><i data-lucide="send" class="size-5"></i>Написать в Telegram</a>
+      <a class="btn btn-glass glass magnet inline-flex min-h-13 items-center gap-2.5 rounded-full px-7 font-semibold" href="#projects"><i data-lucide="layers" class="size-5"></i>Смотреть проекты</a>
+    </div>
+  </div>
+
+  <div class="frame reveal mx-auto w-full max-w-[400px]" style="--d:.15s">
+    <div class="tilt glass rounded-[40px] p-3.5" id="tilt">
+      <!-- ============================================================
+           ТВОЁ ФОТО
+           Вставь ссылку на фото между кавычками в data-photo, например:
+             data-photo="https://example.com/me.jpg"
+           или положи файл рядом с index.html и напиши:
+             data-photo="photo.jpg"
+           Лучше всего подойдёт вертикальное фото, от 800×1000.
+           Пока поле пустое, показывается силуэт-заглушка.
+           ============================================================ -->
+      <div class="photo aspect-[4/5] overflow-hidden rounded-[28px]" id="photo" data-photo="">
+        <svg viewBox="0 0 320 400" class="h-full w-full" role="img" aria-label="Здесь будет фото Тимура">
+          <circle cx="160" cy="165" r="128" fill="#fff" opacity=".2"/>
+          <circle cx="160" cy="165" r="96" fill="#fff" opacity=".22"/>
+          <path d="M28 400c0-82 56-128 132-128s132 46 132 128z" fill="#0a1236"/>
+          <circle cx="160" cy="176" r="64" fill="#0a1236"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Бенто-сетка: обо мне и навыки -->
+<section id="about" class="py-20 md:py-32">
+  <h2 class="reveal font-display text-[clamp(28px,4.4vw,52px)] font-bold leading-tight">Обо мне и&nbsp;навыки</h2>
+  <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 md:gap-5 lg:grid-cols-4">
+
+    <article class="card lift reveal flex flex-col justify-between gap-12 bg-gold p-7 text-navy sm:col-span-2 md:p-9 lg:row-span-2" style="position:relative;--shine:#fff">
+      <i data-lucide="sparkles" class="size-9"></i>
+      <p class="font-display text-[clamp(16px,2vw+10px,30px)] font-semibold leading-snug">Я пришёл к программированию от скуки. Оно мне очень понравилось.</p>
+    </article>
+
+    <div class="card glass reveal flex flex-col overflow-hidden sm:col-span-2 lg:row-span-3" style="--d:.1s">
+      <div class="flex items-center gap-3.5 border-b border-edge px-6 py-5">
+        <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-coral text-navy"><i data-lucide="bot" class="size-6"></i></span>
+        <div><h3 class="font-semibold leading-tight">Бот-визитка</h3><p class="text-sm text-soft">Пример бота прямо на странице</p></div>
+      </div>
+      <div class="flex h-72 grow flex-col gap-2.5 overflow-y-auto p-6" id="log" role="log" aria-label="Чат с ботом" tabindex="0"></div>
+      <div class="grid grid-cols-2 gap-2 px-6 pb-6" id="keys"></div>
+    </div>
+
+    <article class="card glass lift reveal p-7">
+      <i data-lucide="terminal" class="size-8 text-accent"></i>
+      <h3 class="mt-8 font-display text-xl font-semibold">Python</h3>
+      <p class="mt-2 text-soft">Сделаю бота под твою задачу.</p>
+    </article>
+    <article class="card glass lift reveal p-7" style="--d:.1s">
+      <i data-lucide="cog" class="size-8 text-accent"></i>
+      <h3 class="mt-8 font-display text-xl font-semibold">Rust</h3>
+      <p class="mt-2 text-soft">Сделаю бота и на Rust.</p>
+    </article>
+
+    <article class="card glass lift reveal flex items-start gap-6 p-7 sm:col-span-2">
+      <i data-lucide="app-window" class="size-8 shrink-0 text-accent"></i>
+      <div><h3 class="font-display text-xl font-semibold">Фронтенд</h3><p class="mt-2 text-soft">Сайты и интерфейсы, которые открываются в браузере.</p></div>
+    </article>
+    <article class="card glass lift reveal flex items-start gap-6 p-7 sm:col-span-2" style="--d:.1s">
+      <i data-lucide="trending-up" class="size-8 shrink-0 text-accent"></i>
+      <div><h3 class="font-display text-xl font-semibold">Что дальше</h3><p class="mt-2 text-soft">Планирую развиваться в программировании.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="projects" class="py-20 md:py-32">
+  <h2 class="reveal font-display text-[clamp(28px,4.4vw,52px)] font-bold leading-tight">Проекты</h2>
+  <div class="mt-10 grid gap-4 md:mt-14 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-5">
+    <article class="card glass lift group reveal overflow-hidden p-3">
+      <div class="h-60 overflow-hidden rounded-[18px] md:h-80">
+        <svg class="h-full w-full transition-transform duration-700 group-hover:scale-105" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path fill="#ffc42e" d="M0 0h640v320H0z"/><path fill="#ff6a4d" d="M400 0h240v320H240z"/>
+          <text x="320" y="210" text-anchor="middle" font-family="Unbounded, Arial Black, sans-serif" font-weight="700" font-size="138" fill="#0a1236">kx7</text>
+        </svg>
+      </div>
+      <div class="p-5">
+        <h3 class="font-display text-2xl font-semibold">kx7</h3>
+        <p class="mt-2 text-soft">Мой проект. Создал его с помощью Claude Code.</p>
+        <a class="btn btn-glass mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-edge px-5 font-semibold" href="https://github.com/Owhed/kx7" target="_blank" rel="noopener"><i data-lucide="github" class="size-5"></i>Открыть на GitHub</a>
+      </div>
+    </article>
+    <article class="card glass lift group reveal overflow-hidden p-3" style="--d:.1s">
+      <div class="h-60 overflow-hidden rounded-[18px] md:h-80">
+        <svg class="h-full w-full transition-transform duration-700 group-hover:scale-105" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path fill="#2946b8" d="M0 0h480v320H0z"/><circle cx="240" cy="150" r="92" fill="#ffc42e"/>
+          <path fill="#162a7d" d="m0 150 70-50 60 40 50-26 60 36 70-44 60 34 50-30 60 40v20H0z"/>
+          <path fill="#ff6a4d" d="M0 156h480v164H0z"/><path fill="#0a1236" d="M222 156h36l182 164H40z"/>
+          <path fill="#fff" d="M238 164h4l2 18h-8zM235 196h10l3 28h-16zM230 242h20l7 78h-34z"/>
+        </svg>
+      </div>
+      <div class="p-5">
+        <h3 class="font-display text-2xl font-semibold">Asphalt 8 3.5.0j</h3>
+        <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-coral px-4 py-1.5 font-semibold text-navy"><i data-lucide="clock" class="size-4"></i>Скоро выйдет</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="github" class="py-20 md:py-32">
+  <h2 class="reveal font-display text-[clamp(26px,4.4vw,52px)] font-bold leading-tight">Репозитории на&nbsp;GitHub</h2>
+  <p class="reveal mt-4 text-lg text-soft">Новые публичные появляются здесь сами</p>
+  <ul class="reveal mt-10 grid gap-4 md:grid-cols-2 md:gap-5" id="repos"></ul>
+  <p class="mt-5 text-[15px] text-soft" id="repoNote" role="status">Загружаю список с GitHub…</p>
+</section>
+
+<section id="contacts" class="py-20 md:py-32">
+  <div class="card glass reveal grid gap-12 p-7 md:p-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
     <div>
-      <h1>Привет, я&nbsp;Тимур</h1>
-      <p class="role">Фронтенд-разработчик</p>
-      <p class="aka">Многие знают меня как Owhed (Овхед)</p>
-      <div class="actions">
-        <a class="btn fill" href="https://t.me/owhed" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="btn" href="#projects">Смотреть проекты</a>
+      <h2 class="font-display text-[clamp(30px,4.8vw,58px)] font-bold leading-tight">Напиши мне</h2>
+      <a class="mt-8 inline-block text-[clamp(14px,4.2vw,21px)] font-semibold underline decoration-accent decoration-2 underline-offset-8 [overflow-wrap:anywhere]" href="mailto:timurumurzakov64@gmail.com">timurumurzakov64@gmail.com</a>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <button class="btn btn-gold magnet inline-flex min-h-13 cursor-pointer items-center gap-2.5 rounded-full px-7 font-semibold" id="copy" type="button"><i data-lucide="copy" class="size-5"></i>Скопировать Email</button>
+        <a class="btn btn-glass magnet inline-flex min-h-13 items-center gap-2.5 rounded-full border border-edge px-7 font-semibold" href="https://t.me/owhed" target="_blank" rel="noopener"><i data-lucide="send" class="size-5"></i>@owhed</a>
       </div>
     </div>
-
-    <!-- ============================================================
-         ТВОЁ ФОТО
-         Вставь ссылку на фото между кавычками в data-photo, например:
-           data-photo="https://example.com/me.jpg"
-         или положи файл рядом с index.html и напиши:
-           data-photo="photo.jpg"
-         Лучше всего подойдёт квадратное фото от 800×800.
-         Пока поле пустое, вместо фото показывается сова.
-         ============================================================ -->
-    <figure class="portrait" id="portrait" data-photo="">
-      <svg viewBox="0 0 400 430" role="img" aria-label="Сова за ноутбуком">
-        <path d="M62 34c34 4 62 16 84 34a190 190 0 0 1 108 0c22-18 50-30 84-34-4 32-12 56-24 76 22 32 34 74 34 122v198H52V232c0-48 12-90 34-122C74 90 66 66 62 34z" fill="#2946b8"/>
-        <path d="M52 232c0-22 3-43 8-62 26 60 30 170 12 260H52zM348 232c0-22-3-43-8-62-26 60-30 170-12 260h20z" fill="#162a7d"/>
-        <path d="M62 34c34 4 62 16 84 34 26 20 44 46 54 78 10-32 28-58 54-78 22-18 50-30 84-34-6 44-40 62-74 70-34 10-54 30-64 62-10-32-30-52-64-62-34-8-68-26-74-70z" fill="#162a7d"/>
-        <g fill="none" stroke="#6f8bff" stroke-width="7" stroke-linecap="round">
-          <path d="M150 250q12 16 24 0M188 250q12 16 24 0M226 250q12 16 24 0M131 276q12 16 24 0M169 276q12 16 24 0M207 276q12 16 24 0M245 276q12 16 24 0"/>
-        </g>
-        <circle cx="136" cy="150" r="60" fill="#0a1236"/><circle cx="264" cy="150" r="60" fill="#0a1236"/>
-        <circle cx="136" cy="150" r="49" fill="#fff"/><circle cx="264" cy="150" r="49" fill="#fff"/>
-        <g id="pupils">
-          <circle cx="136" cy="150" r="30" fill="#ffc42e"/><circle cx="264" cy="150" r="30" fill="#ffc42e"/>
-          <circle cx="136" cy="150" r="18" fill="#0a1236"/><circle cx="264" cy="150" r="18" fill="#0a1236"/>
-          <circle cx="143" cy="142" r="6" fill="#fff"/><circle cx="271" cy="142" r="6" fill="#fff"/>
-        </g>
-        <g class="lids" fill="#2946b8"><circle cx="136" cy="150" r="50"/><circle cx="264" cy="150" r="50"/></g>
-        <path d="M178 184q22-14 44 0l-22 44z" fill="#ff6a4d"/>
-        <rect x="70" y="304" width="260" height="140" rx="16" fill="#f6f3ff"/>
-        <rect x="70" y="304" width="260" height="140" rx="16" fill="none" stroke="#0a1236" stroke-width="6"/>
-        <path d="m172 346-26 24 26 24M228 346l26 24-26 24M210 338l-20 64" fill="none" stroke="#0a1236" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-        <g fill="#6f8bff" stroke="#0a1236" stroke-width="5"><rect x="84" y="290" width="18" height="36" rx="9"/><rect x="104" y="290" width="18" height="36" rx="9"/><rect x="278" y="290" width="18" height="36" rx="9"/><rect x="298" y="290" width="18" height="36" rx="9"/></g>
-      </svg>
-    </figure>
-  </div>
-</section>
-
-<section class="band section" id="about">
-  <div class="wrap">
-    <h2>Обо мне</h2>
-    <p class="statement reveal">Я пришёл к программированию от скуки. Оно мне очень понравилось, и я планирую развиваться дальше.</p>
-  </div>
-</section>
-
-<section class="section" id="skills">
-  <div class="wrap skills">
-    <div class="reveal">
-      <h2>Что я делаю</h2>
-      <ul class="services">
-        <li><h3>Боты на Python</h3><p>Сделаю бота под твою задачу.</p></li>
-        <li><h3>Боты на Rust</h3><p>То же самое, но на Rust.</p></li>
-        <li><h3>Фронтенд</h3><p>Сайты и интерфейсы, которые открываются в браузере.</p></li>
-      </ul>
-    </div>
-    <div class="chat reveal">
-      <div class="chat-head">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2946b8"/><circle cx="10" cy="14" r="5.5" fill="#ffc42e"/><circle cx="22" cy="14" r="5.5" fill="#ffc42e"/><circle cx="10" cy="14" r="2.4" fill="#0a1236"/><circle cx="22" cy="14" r="2.4" fill="#0a1236"/><path d="M13.5 19h5L16 24z" fill="#ff6a4d"/></svg>
-        <div>Бот-визитка<small>Пример бота прямо на странице</small></div>
-      </div>
-      <div class="log" id="log" role="log" aria-label="Чат с ботом" tabindex="0"></div>
-      <div class="keys" id="keys"></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="projects" style="padding-top:0">
-  <div class="wrap">
-    <h2>Проекты</h2>
-    <div class="projects">
-      <article class="project reveal">
-        <div class="cover">
-          <svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <path fill="#ffc42e" d="M0 0h640v320H0z"/>
-            <path fill="#ff6a4d" d="M400 0h240v320H240z"/>
-            <text x="320" y="218" text-anchor="middle" font-family="Dela Gothic One, Arial Black, sans-serif" font-size="180" fill="#0a1236">kx7</text>
-          </svg>
-        </div>
-        <div class="info">
-          <h3>kx7</h3>
-          <p class="soft">Мой проект. Создал его с помощью Claude Code.</p>
-          <a href="https://github.com/Owhed/kx7" target="_blank" rel="noopener">Открыть на GitHub</a>
-        </div>
-      </article>
-      <article class="project reveal">
-        <div class="cover">
-          <svg viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <path fill="#2946b8" d="M0 0h480v320H0z"/>
-            <circle cx="240" cy="150" r="92" fill="#ffc42e"/>
-            <path fill="#162a7d" d="m0 150 70-50 60 40 50-26 60 36 70-44 60 34 50-30 60 40v20H0z"/>
-            <path fill="#ff6a4d" d="M0 156h480v164H0z"/>
-            <path fill="#0a1236" d="M222 156h36l182 164H40z"/>
-            <path fill="#fff" d="M238 164h4l2 18h-8zM235 196h10l3 28h-16zM230 242h20l7 78h-34z"/>
-          </svg>
-        </div>
-        <div class="info">
-          <h3>Asphalt 8 3.5.0j</h3>
-          <p class="soon">Скоро выйдет</p>
-        </div>
-      </article>
-    </div>
-
-    <div class="repos-head">
-      <h3>Репозитории на GitHub</h3>
-      <p class="soft">Новые публичные появляются здесь сами</p>
-    </div>
-    <ul class="repos" id="repos"></ul>
-    <p class="repo-note" id="repoNote" role="status">Загружаю список с GitHub…</p>
-  </div>
-</section>
-
-<section class="contacts section" id="contacts">
-  <div class="wrap">
-    <div class="reveal">
-      <h2>Напиши мне</h2>
-      <a class="mail" href="mailto:timurumurzakov64@gmail.com">timurumurzakov64@gmail.com</a>
-      <div class="actions">
-        <button class="btn fill" id="copy" type="button">Скопировать Email</button>
-        <a class="btn" href="https://t.me/owhed" target="_blank" rel="noopener">Telegram @owhed</a>
-      </div>
-    </div>
-    <ul class="links reveal">
-      <li><a href="https://t.me/owhedovskiy" target="_blank" rel="noopener">Telegram <span>owhedovskiy</span></a></li>
-      <li><a href="https://t.me/owhedsavebot" target="_blank" rel="noopener">Мой бот в Telegram <span>@owhedsavebot</span></a></li>
-      <li><a href="https://github.com/Owhed" target="_blank" rel="noopener">GitHub <span>Owhed</span></a></li>
-      <li><a href="https://steamcommunity.com/id/Owhed/" target="_blank" rel="noopener">Steam <span>Owhed</span></a></li>
-      <li><a href="https://www.tiktok.com/@owhed_off" target="_blank" rel="noopener">TikTok <span>@owhed_off</span></a></li>
-      <li><a href="https://www.twitch.tv/owhed_" target="_blank" rel="noopener">Twitch <span>owhed_</span></a></li>
-    </ul>
+    <ul class="grid content-start gap-2.5 sm:grid-cols-2" id="links"></ul>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">© <span id="year">2026</span> Тимур, Owhed</div></footer>
-<div class="toast" id="toast" role="status"></div>
+<footer class="mx-auto w-[calc(100%-40px)] max-w-6xl pb-10 text-[15px] text-soft">© <span id="year">2026</span> Тимур, Owhed</footer>
+<div class="toast fixed bottom-28 left-1/2 z-40 flex w-max max-w-[calc(100%-40px)] items-center gap-2.5 rounded-full bg-gold px-6 py-3.5 font-semibold text-navy shadow-2xl md:bottom-8" id="toast" role="status"></div>
+
+<!-- Иконки Lucide через CDN -->
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.544.0/dist/umd/lucide.min.js"></script>
 
 <script>
 {
@@ -384,32 +285,36 @@ footer { padding-block: 28px; font-size: 15px; background: var(--panel); color: 
   const labelMode = () => $('mode').setAttribute('aria-label',
     root.dataset.mode === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
   labelMode();
+  const drawIcons = () => window.lucide?.createIcons({ attrs: { 'aria-hidden': 'true' } });
   $('mode').onclick = () => {
     root.dataset.mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
     labelMode();
     try { localStorage.setItem('owhed-mode', root.dataset.mode); } catch (e) {}
   };
 
-  /* ---------- Фото вместо совы ---------- */
-  const portrait = $('portrait');
-  if (portrait.dataset.photo) {
+  /* ---------- Фото вместо заглушки ---------- */
+  const photo = $('photo');
+  if (photo.dataset.photo) {
     const img = new Image();
     img.alt = 'Фото Тимура';
-    // Если ссылка не открылась, сова остаётся на месте
-    img.onload = () => { portrait.append(img); portrait.classList.add('has-photo'); };
-    img.src = portrait.dataset.photo;
+    // Если ссылка не открылась, заглушка остаётся на месте
+    img.onload = () => photo.replaceChildren(img);
+    img.src = photo.dataset.photo;
   }
 
-  /* ---------- Звёзды и взгляд совы ---------- */
-  $('stars').innerHTML = Array.from({ length: 60 }, (_, i) =>
-    `<circle cx="${(i * 61.8) % 100}%" cy="${(i * 37.3 + 5) % 96}%" r="${[1, 1.4, 2.2][i % 3]}" opacity="${[.35, .6, .9][i % 3]}"/>`).join('');
-  if (!calm) addEventListener('pointermove', e => {
-    const b = portrait.getBoundingClientRect();
-    if (b.bottom < 0) return;
-    const dx = e.clientX - b.left - b.width / 2, dy = e.clientY - b.top - b.height * .4;
-    const d = Math.hypot(dx, dy) || 1, k = Math.min(16, d / 12) / d;
-    $('pupils').setAttribute('transform', `translate(${dx * k} ${dy * k})`);
-  }, { passive: true });
+  /* ---------- Соцсети: ссылки можно менять здесь ---------- */
+  const links = [
+    ['megaphone', 'Telegram', 'owhedovskiy', 'https://t.me/owhedovskiy'],
+    ['bot', 'Мой бот', '@owhedsavebot', 'https://t.me/owhedsavebot'],
+    ['github', 'GitHub', 'Owhed', 'https://github.com/Owhed'],
+    ['gamepad-2', 'Steam', 'Owhed', 'https://steamcommunity.com/id/Owhed/'],
+    ['music-2', 'TikTok', '@owhed_off', 'https://www.tiktok.com/@owhed_off'],
+    ['twitch', 'Twitch', 'owhed_', 'https://www.twitch.tv/owhed_']
+  ];
+  $('links').innerHTML = links.map(([icon, name, nick, url]) => `
+    <li><a class="btn btn-glass flex items-center gap-4 rounded-2xl border border-edge px-4 py-3.5" href="${url}" target="_blank" rel="noopener">
+      <i data-lucide="${icon}" class="size-6 shrink-0 text-accent"></i>
+      <span class="leading-snug"><b class="block font-semibold">${name}</b><span class="text-[15px] text-soft">${nick}</span></span></a></li>`).join('');
 
   /* ---------- Бот-визитка: ответы можно менять здесь ---------- */
   const answers = {
@@ -430,6 +335,7 @@ footer { padding-block: 28px; font-size: 15px; background: var(--panel); color: 
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = q;
+    b.className = 'btn btn-glass min-h-12 cursor-pointer rounded-2xl border border-edge px-2 text-[15px] font-medium leading-tight';
     b.onclick = () => { say(q, true); setTimeout(say, 450, answers[q]); };
     $('keys').append(b);
   }
@@ -448,13 +354,18 @@ footer { padding-block: 28px; font-size: 15px; background: var(--panel); color: 
     $('repos').replaceChildren(...list.map(r => {
       const li = document.createElement('li'), a = document.createElement('a');
       a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
-      const add = (tag, text) => { const el = document.createElement(tag); el.textContent = text; a.append(el); };
-      add('b', r.name);
-      add('span', [r.description, r.language].filter(Boolean).join(', ') || 'Без описания');
-      add('span', r.pushed_at ? 'Обновлён ' + new Date(r.pushed_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+      a.className = 'card glass lift flex h-full flex-col p-7';
+      const add = (tag, cls, text) => { const el = document.createElement(tag); el.className = cls; el.textContent = text; a.append(el); };
+      const icon = document.createElement('i');
+      icon.dataset.lucide = 'folder-git-2'; icon.setAttribute('class', 'size-7 text-accent');
+      a.append(icon);
+      add('b', 'mt-6 text-xl font-semibold [overflow-wrap:anywhere]', r.name);
+      add('span', 'mt-1 text-soft [overflow-wrap:anywhere]', [r.description, r.language].filter(Boolean).join(', ') || 'Без описания');
+      if (r.pushed_at) add('span', 'mt-auto pt-6 text-[15px] text-soft', 'Обновлён ' + new Date(r.pushed_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }));
       li.append(a);
       return li;
     }));
+    drawIcons();
   };
   const loadRepos = async () => {
     let cache = null;
@@ -508,6 +419,43 @@ footer { padding-block: 28px; font-size: 15px; background: var(--panel); color: 
   }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
 
+  /* ---------- Подсветка рамок, магнитные кнопки, наклон, параллакс ---------- */
+  addEventListener('pointermove', e => {
+    const card = e.target.closest?.('.card');
+    if (!card) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--x', e.clientX - b.left + 'px');
+    card.style.setProperty('--y', e.clientY - b.top + 'px');
+  }, { passive: true });
+
+  if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.magnet').forEach(el => {
+      el.onpointermove = e => {
+        const b = el.getBoundingClientRect();
+        el.style.translate = `${(e.clientX - b.left - b.width / 2) * .18}px ${(e.clientY - b.top - b.height / 2) * .3}px`;
+      };
+      el.onpointerleave = () => { el.style.translate = ''; };
+    });
+    $('home').onpointermove = e => {
+      $('tilt').style.setProperty('--ry', (e.clientX / innerWidth - .5) * 16 + 'deg');
+      $('tilt').style.setProperty('--rx', (.5 - e.clientY / innerHeight) * 12 + 'deg');
+    };
+    $('home').onpointerleave = () => { $('tilt').style.setProperty('--ry', '0deg'); $('tilt').style.setProperty('--rx', '0deg'); };
+  }
+  if (!calm) {
+    const spots = document.querySelectorAll('.glow i');
+    let wait = false;
+    addEventListener('scroll', () => {
+      if (wait) return;
+      wait = true;
+      requestAnimationFrame(() => {
+        spots.forEach(s => { s.style.transform = `translateY(${Math.sin(scrollY * s.dataset.speed / 200) * 220}px)`; });
+        wait = false;
+      });
+    }, { passive: true });
+  }
+
+  drawIcons();
   $('year').textContent = new Date().getFullYear();
 }
 </script>
