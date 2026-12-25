@@ -319,6 +319,7 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     'Загружаю список с GitHub…': 'Loading the list from GitHub…',
     'Публичных репозиториев пока нет.': 'No public repositories yet.',
     'GitHub сейчас не ответил, это последний сохранённый список. Полный список есть в профиле на GitHub.': 'GitHub didn’t respond, so this is the last saved list. The full list is on the GitHub profile.',
+    'Клиент Telegram в стиле Discord для Android и iPhone': 'A Telegram client with a Discord look for Android and iPhone',
     'Без описания': 'No description', 'Обновлён': 'Updated',
     'Моё аниме': 'My anime', 'Оценки мои, любимые отмечены сердцем': 'My own scores, favorites are marked with a heart',
     'Показать все': 'Show all', 'Мой список на YummyAnime': 'My list on YummyAnime', 'Свернуть': 'Show less', 'любимое': 'favorite',
@@ -425,14 +426,20 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
      GitHub разрешает 60 запросов в час с одного IP, поэтому ответ
      хранится 5 минут, а при сбое показывается последний известный список. */
   const USER = 'Owhed', KEY = 'owhed-repos', FRESH = 5 * 60 * 1000;
+  const HIDDEN = ['owhed.github.io']; // эти репозитории на сайте не показываются
+  // Свои описания; у остальных берётся описание с GitHub
+  const ABOUT = {
+    kx7: 'Клиент Telegram в стиле Discord для Android и iPhone'
+  };
   const savedList = [
-    { name: 'owhed.github.io', html_url: 'https://github.com/Owhed/owhed.github.io' },
     { name: 'kx7', html_url: 'https://github.com/Owhed/kx7' }
   ];
   let shown = [], noteText = '';
   const note = ru => { noteText = ru; $('repoNote').textContent = t(ru); };
-  const showRepos = list => {
-    shown = list;
+  const showRepos = all => {
+    const list = all.filter(r => !HIDDEN.includes(r.name.toLowerCase()));
+    shown = all;
+    $('repos').classList.toggle('md:grid-cols-2', list.length > 1);
     $('repos').replaceChildren(...list.map(r => {
       const li = document.createElement('li'), a = document.createElement('a');
       a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
@@ -442,7 +449,7 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
       icon.dataset.lucide = 'folder-git-2'; icon.setAttribute('class', 'size-7 text-accent');
       a.append(icon);
       add('b', 'mt-6 text-xl font-semibold [overflow-wrap:anywhere]', r.name);
-      add('span', 'mt-1 text-soft [overflow-wrap:anywhere]', [r.description, r.language].filter(Boolean).join(', ') || t('Без описания'));
+      add('span', 'mt-1 text-soft [overflow-wrap:anywhere]', [ABOUT[r.name] ? t(ABOUT[r.name]) : r.description, r.language].filter(Boolean).join(', ') || t('Без описания'));
       if (r.pushed_at) add('span', 'mt-auto pt-6 text-[15px] text-soft', t('Обновлён') + ' ' + new Date(r.pushed_at).toLocaleDateString(lang === 'en' ? 'en-US' : 'ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }));
       li.append(a);
       return li;
