@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тимур (Owhed), фронтенд-разработчик</title>
+<meta name="description" content="Портфолио Тимура, известного как Owhed: фронтенд, боты на Python и Rust, проекты и контакты.">
+<meta property="og:title" content="Тимур (Owhed), фронтенд-разработчик">
+<meta property="og:description" content="Фронтенд, боты на Python и Rust, проекты и контакты.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a1236'/%3E%3Ccircle cx='10' cy='15' r='6' fill='%23ffc42e'/%3E%3Ccircle cx='22' cy='15' r='6' fill='%23ffc42e'/%3E%3Ccircle cx='10' cy='15' r='2.6' fill='%230a1236'/%3E%3Ccircle cx='22' cy='15' r='2.6' fill='%230a1236'/%3E%3Cpath d='M13 21h6l-3 5z' fill='%23ff6a4d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+  // Тема: по умолчанию тёмная; выбор посетителя запоминается.
+  // Стоит в <head>, чтобы страница не мигала при загрузке.
+  try { if (localStorage.getItem('owhed-mode') === 'light') document.documentElement.dataset.mode = 'light'; } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
+
+<style>
+/* ---------- Цвета: меняй здесь ---------- */
+:root {
+  --navy: #0a1236;
+  --gold: #ffc42e;
+  --coral: #ff6a4d;
+}
+[data-mode="dark"] {
+  color-scheme: dark;
+  --bg: #0a1236;      --ink: #f6f3ff;      --soft: #b4bde6;
+  --panel: #141f57;   --line: #2c3a80;     --accent: #ffc42e;
+  --hero: #0a1236;    --hero-ink: #f6f3ff; --disc: #ffc42e;
+  --band: #ffc42e;    --band-ink: #0a1236;
+}
+[data-mode="light"] {
+  color-scheme: light;
+  --bg: #ffffff;      --ink: #0a1236;      --soft: #48528a;
+  --panel: #e9edff;   --line: #c3ccf5;     --accent: #2540b8;
+  --hero: #ffc42e;    --hero-ink: #0a1236; --disc: #ffffff;
+  --band: #0a1236;    --band-ink: #ffc42e;
+}
+
+/* ---------- База ---------- */
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0; overflow-x: clip;
+  background: var(--bg); color: var(--ink);
+  font: 17px/1.6 "Golos Text", system-ui, sans-serif;
+  transition: background-color .4s, color .4s;
+}
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3, .statement { font-family: "Dela Gothic One", "Arial Black", sans-serif; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(32px, 5vw, 52px); }
+h3 { font-size: clamp(22px, 2.6vw, 28px); }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.section { padding-block: clamp(72px, 10vw, 128px); }
+.soft { color: var(--soft); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 12px 26px; border-radius: 14px;
+  border: 2px solid currentColor; background: none;
+  font-weight: 600; text-decoration: none;
+  transition: transform .2s, background-color .2s, color .2s;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: none; }
+.btn.fill { background: var(--coral); border-color: var(--coral); color: var(--navy); }
+
+/* ---------- Шапка ---------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--hero); color: var(--hero-ink);
+  transition: background-color .4s, color .4s;
+}
+.top .wrap { display: flex; align-items: center; gap: 8px 28px; min-height: 72px; }
+.logo { font-family: "Dela Gothic One", sans-serif; font-size: 22px; text-decoration: none; margin-right: auto; }
+.top nav { display: flex; gap: 24px; }
+.top nav a { padding-block: 10px; text-decoration: none; font-weight: 500; }
+.top nav a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.mode { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 2px solid currentColor; background: none; transition: transform .4s; }
+.mode:hover { transform: rotate(30deg); }
+.mode svg { width: 22px; height: 22px; }
+[data-mode="dark"] .i-moon, [data-mode="light"] .i-sun { display: none; }
+
+/* ---------- Первый экран ---------- */
+.hero { position: relative; background: var(--hero); color: var(--hero-ink); overflow: hidden; transition: background-color .4s, color .4s; }
+.hero .wrap {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 32px; align-items: center; min-height: min(760px, 100svh - 72px);
+}
+.hero h1 { font-size: clamp(44px, 7.4vw, 100px); line-height: 1.12; }
+.hero .btn:not(.fill) { background: var(--hero); }
+.role { margin-top: 24px; font-size: clamp(20px, 2.2vw, 27px); font-weight: 600; line-height: 1.3; }
+.aka { margin-top: 8px; max-width: 34ch; font-size: 19px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; transition: opacity .4s; }
+[data-mode="light"] .stars { opacity: 0; }
+.portrait { position: relative; align-self: end; margin: 0; }
+.portrait::before {
+  content: ""; position: absolute; left: 50%; bottom: 6%; width: 96%; aspect-ratio: 1;
+  translate: -50% 0; border-radius: 50%; background: var(--disc);
+  transition: background-color .4s; animation: rise 1.1s cubic-bezier(.2, .8, .2, 1) both;
+}
+.portrait svg { position: relative; display: block; width: 84%; margin: 40px auto 0; animation: rise 1.1s .15s cubic-bezier(.2, .8, .2, 1) both; }
+.portrait img { position: relative; display: block; width: 90%; aspect-ratio: 1; margin: 24px auto 48px; border-radius: 50%; object-fit: cover; }
+.portrait.has-photo { align-self: center; }
+.portrait.has-photo svg, .portrait.has-photo::before { display: none; }
+.portrait.has-photo img { border: 12px solid var(--disc); }
+.lids { transform: scaleY(0); transform-origin: 0 150px; animation: blink 6s 2s infinite; }
+@keyframes rise { from { transform: translateY(45%); } }
+@keyframes blink { 0%, 95%, 100% { transform: scaleY(0); } 97.5% { transform: scaleY(1); } }
+
+/* ---------- Обо мне ---------- */
+.band { background: var(--band); color: var(--band-ink); transition: background-color .4s, color .4s; }
+.band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 24px 48px; }
+.band h2 { font-size: 24px; padding-top: .35em; }
+.statement { font-size: clamp(21px, 2.2vw + 16px, 54px); line-height: 1.18; }
+
+/* ---------- Услуги ---------- */
+.skills { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 48px 80px; align-items: center; }
+.services { margin-top: 40px; }
+.services li { padding-block: 24px; border-top: 2px solid var(--line); }
+.services p { margin-top: 6px; color: var(--soft); }
+.chat { background: var(--panel); border-radius: 28px; overflow: hidden; }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 2px solid var(--line); font-weight: 600; }
+.chat-head svg { width: 42px; height: 42px; flex: none; }
+.chat-head small { display: block; font-size: 14px; font-weight: 400; line-height: 1.3; color: var(--soft); }
+.log { height: 310px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 86%; padding: 10px 16px; border-radius: 18px 18px 18px 4px; background: var(--bg); white-space: pre-line; line-height: 1.45; animation: pop .25s both; }
+.msg:first-child { margin-top: auto; }
+.msg.me { align-self: flex-end; border-radius: 18px 18px 4px 18px; background: var(--gold); color: var(--navy); font-weight: 500; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 20px 20px; }
+.keys button { min-height: 46px; border-radius: 12px; border: 2px solid var(--line); background: none; font-weight: 500; transition: border-color .2s; }
+.keys button:hover { border-color: var(--accent); }
+
+/* ---------- Проекты ---------- */
+.projects { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; margin-top: 44px; }
+.project { display: flex; flex-direction: column; background: var(--panel); border-radius: 28px; overflow: hidden; }
+.cover { height: clamp(210px, 27vw, 320px); overflow: hidden; }
+.cover svg { display: block; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.project:hover .cover svg { transform: scale(1.06); }
+.info { display: flex; flex-direction: column; flex: 1; align-items: flex-start; gap: 10px; padding: 26px 28px 30px; }
+.info a { margin-top: auto; padding-top: 8px; font-weight: 600; color: var(--accent); }
+.soon { padding: 4px 14px; border-radius: 99px; background: var(--coral); color: var(--navy); font-weight: 600; font-size: 15px; }
+
+.repos-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 32px; margin-top: 88px; }
+.repos-head h3 { font-size: clamp(26px, 3.4vw, 36px); }
+.repos { margin-top: 24px; border-bottom: 2px solid var(--line); }
+.repos a {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 4px 28px; align-items: baseline;
+  padding: 20px 0; border-top: 2px solid var(--line); text-decoration: none;
+  transition: padding .25s, background-color .25s, color .25s;
+}
+.repos a:hover { padding-inline: 20px; background: var(--gold); color: var(--navy); }
+.repos a:hover span { color: inherit; }
+.repos b { font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
+.repos span { color: var(--soft); overflow-wrap: anywhere; }
+.repo-note { margin-top: 16px; font-size: 15px; color: var(--soft); }
+
+/* ---------- Контакты ---------- */
+.contacts { background: var(--panel); }
+.contacts .wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px 80px; }
+.contacts h2 { font-size: clamp(38px, 6.4vw, 76px); }
+.mail { display: inline-block; margin-top: 28px; font-size: clamp(17px, 2.2vw, 24px); font-weight: 600; overflow-wrap: anywhere; }
+.links a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 15px 0; border-bottom: 2px solid var(--line); text-decoration: none; font-weight: 600; transition: color .2s, padding .2s; }
+.links a:hover { color: var(--accent); padding-left: 10px; }
+.links span { font-weight: 400; color: var(--soft); }
+footer { padding-block: 28px; font-size: 15px; background: var(--panel); color: var(--soft); }
+
+/* ---------- Уведомление ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 20; width: max-content; max-width: calc(100% - 40px);
+  padding: 14px 24px; border-radius: 14px; background: var(--gold); color: var(--navy);
+  border: 2px solid var(--navy); font-weight: 600; overflow-wrap: anywhere;
+  transform: translate(-50%, 160%); visibility: hidden; transition: transform .35s cubic-bezier(.2, 1.3, .4, 1), visibility .35s;
+}
+.toast.on { transform: translate(-50%, 0); visibility: visible; }
+
+/* ---------- Появление при прокрутке ---------- */
+.js .reveal { opacity: 0; transform: translateY(36px); transition: opacity .7s, transform .7s cubic-bezier(.2, .8, .2, 1); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ---------- Планшеты и телефоны ---------- */
+@media (max-width: 860px) {
+  .skills, .projects, .contacts .wrap, .band .wrap { grid-template-columns: minmax(0, 1fr); }
+  .band h2 { padding: 0; }
+}
+@media (max-width: 700px) {
+  html { scroll-padding-top: 120px; }
+  .top .wrap { flex-wrap: wrap; padding-block: 10px 4px; }
+  .top nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; font-size: 15px; }
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 32px; min-height: 0; }
+  .portrait { width: min(100%, 380px); margin: 28px auto 0; }
+  .repos a { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home">Owhed</a>
+    <nav aria-label="Разделы">
+      <a href="#about">Обо мне</a>
+      <a href="#skills">Услуги</a>
+      <a href="#projects">Проекты</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="mode" id="mode" type="button" aria-label="Включить светлую тему">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div>
+      <h1>Привет, я&nbsp;Тимур</h1>
+      <p class="role">Фронтенд-разработчик</p>
+      <p class="aka">Многие знают меня как Owhed (Овхед)</p>
+      <div class="actions">
+        <a class="btn fill" href="https://t.me/owhed" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn" href="#projects">Смотреть проекты</a>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         ТВОЁ ФОТО
+         Вставь ссылку на фото между кавычками в data-photo, например:
+           data-photo="https://example.com/me.jpg"
+         или положи файл рядом с index.html и напиши:
+           data-photo="photo.jpg"
+         Лучше всего подойдёт квадратное фото от 800×800.
+         Пока поле пустое, вместо фото показывается сова.
+         ============================================================ -->
+    <figure class="portrait" id="portrait" data-photo="">
+      <svg viewBox="0 0 400 430" role="img" aria-label="Сова за ноутбуком">
+        <path d="M62 34c34 4 62 16 84 34a190 190 0 0 1 108 0c22-18 50-30 84-34-4 32-12 56-24 76 22 32 34 74 34 122v198H52V232c0-48 12-90 34-122C74 90 66 66 62 34z" fill="#2946b8"/>
+        <path d="M52 232c0-22 3-43 8-62 26 60 30 170 12 260H52zM348 232c0-22-3-43-8-62-26 60-30 170-12 260h20z" fill="#162a7d"/>
+        <path d="M62 34c34 4 62 16 84 34 26 20 44 46 54 78 10-32 28-58 54-78 22-18 50-30 84-34-6 44-40 62-74 70-34 10-54 30-64 62-10-32-30-52-64-62-34-8-68-26-74-70z" fill="#162a7d"/>
+        <g fill="none" stroke="#6f8bff" stroke-width="7" stroke-linecap="round">
+          <path d="M150 250q12 16 24 0M188 250q12 16 24 0M226 250q12 16 24 0M131 276q12 16 24 0M169 276q12 16 24 0M207 276q12 16 24 0M245 276q12 16 24 0"/>
+        </g>
+        <circle cx="136" cy="150" r="60" fill="#0a1236"/><circle cx="264" cy="150" r="60" fill="#0a1236"/>
+        <circle cx="136" cy="150" r="49" fill="#fff"/><circle cx="264" cy="150" r="49" fill="#fff"/>
+        <g id="pupils">
+          <circle cx="136" cy="150" r="30" fill="#ffc42e"/><circle cx="264" cy="150" r="30" fill="#ffc42e"/>
+          <circle cx="136" cy="150" r="18" fill="#0a1236"/><circle cx="264" cy="150" r="18" fill="#0a1236"/>
+          <circle cx="143" cy="142" r="6" fill="#fff"/><circle cx="271" cy="142" r="6" fill="#fff"/>
+        </g>
+        <g class="lids" fill="#2946b8"><circle cx="136" cy="150" r="50"/><circle cx="264" cy="150" r="50"/></g>
+        <path d="M178 184q22-14 44 0l-22 44z" fill="#ff6a4d"/>
+        <rect x="70" y="304" width="260" height="140" rx="16" fill="#f6f3ff"/>
+        <rect x="70" y="304" width="260" height="140" rx="16" fill="none" stroke="#0a1236" stroke-width="6"/>
+        <path d="m172 346-26 24 26 24M228 346l26 24-26 24M210 338l-20 64" fill="none" stroke="#0a1236" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#6f8bff" stroke="#0a1236" stroke-width="5"><rect x="84" y="290" width="18" height="36" rx="9"/><rect x="104" y="290" width="18" height="36" rx="9"/><rect x="278" y="290" width="18" height="36" rx="9"/><rect x="298" y="290" width="18" height="36" rx="9"/></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section class="band section" id="about">
+  <div class="wrap">
+    <h2>Обо мне</h2>
+    <p class="statement reveal">Я пришёл к программированию от скуки. Оно мне очень понравилось, и я планирую развиваться дальше.</p>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap skills">
+    <div class="reveal">
+      <h2>Что я делаю</h2>
+      <ul class="services">
+        <li><h3>Боты на Python</h3><p>Сделаю бота под твою задачу.</p></li>
+        <li><h3>Боты на Rust</h3><p>То же самое, но на Rust.</p></li>
+        <li><h3>Фронтенд</h3><p>Сайты и интерфейсы, которые открываются в браузере.</p></li>
+      </ul>
+    </div>
+    <div class="chat reveal">
+      <div class="chat-head">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2946b8"/><circle cx="10" cy="14" r="5.5" fill="#ffc42e"/><circle cx="22" cy="14" r="5.5" fill="#ffc42e"/><circle cx="10" cy="14" r="2.4" fill="#0a1236"/><circle cx="22" cy="14" r="2.4" fill="#0a1236"/><path d="M13.5 19h5L16 24z" fill="#ff6a4d"/></svg>
+        <div>Бот-визитка<small>Пример бота прямо на странице</small></div>
+      </div>
+      <div class="log" id="log" role="log" aria-label="Чат с ботом" tabindex="0"></div>
+      <div class="keys" id="keys"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects" style="padding-top:0">
+  <div class="wrap">
+    <h2>Проекты</h2>
+    <div class="projects">
+      <article class="project reveal">
+        <div class="cover">
+          <svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path fill="#ffc42e" d="M0 0h640v320H0z"/>
+            <path fill="#ff6a4d" d="M400 0h240v320H240z"/>
+            <text x="320" y="218" text-anchor="middle" font-family="Dela Gothic One, Arial Black, sans-serif" font-size="180" fill="#0a1236">kx7</text>
+          </svg>
+        </div>
+        <div class="info">
+          <h3>kx7</h3>
+          <p class="soft">Мой проект. Создал его с помощью Claude Code.</p>
+          <a href="https://github.com/Owhed/kx7" target="_blank" rel="noopener">Открыть на GitHub</a>
+        </div>
+      </article>
+      <article class="project reveal">
+        <div class="cover">
+          <svg viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path fill="#2946b8" d="M0 0h480v320H0z"/>
+            <circle cx="240" cy="150" r="92" fill="#ffc42e"/>
+            <path fill="#162a7d" d="m0 150 70-50 60 40 50-26 60 36 70-44 60 34 50-30 60 40v20H0z"/>
+            <path fill="#ff6a4d" d="M0 156h480v164H0z"/>
+            <path fill="#0a1236" d="M222 156h36l182 164H40z"/>
+            <path fill="#fff" d="M238 164h4l2 18h-8zM235 196h10l3 28h-16zM230 242h20l7 78h-34z"/>
+          </svg>
+        </div>
+        <div class="info">
+          <h3>Asphalt 8 3.5.0j</h3>
+          <p class="soon">Скоро выйдет</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="repos-head">
+      <h3>Репозитории на GitHub</h3>
+      <p class="soft">Новые публичные появляются здесь сами</p>
+    </div>
+    <ul class="repos" id="repos"></ul>
+    <p class="repo-note" id="repoNote" role="status">Загружаю список с GitHub…</p>
+  </div>
+</section>
+
+<section class="contacts section" id="contacts">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Напиши мне</h2>
+      <a class="mail" href="mailto:timurumurzakov64@gmail.com">timurumurzakov64@gmail.com</a>
+      <div class="actions">
+        <button class="btn fill" id="copy" type="button">Скопировать Email</button>
+        <a class="btn" href="https://t.me/owhed" target="_blank" rel="noopener">Telegram @owhed</a>
+      </div>
+    </div>
+    <ul class="links reveal">
+      <li><a href="https://t.me/owhedovskiy" target="_blank" rel="noopener">Telegram <span>owhedovskiy</span></a></li>
+      <li><a href="https://t.me/owhedsavebot" target="_blank" rel="noopener">Мой бот в Telegram <span>@owhedsavebot</span></a></li>
+      <li><a href="https://github.com/Owhed" target="_blank" rel="noopener">GitHub <span>Owhed</span></a></li>
+      <li><a href="https://steamcommunity.com/id/Owhed/" target="_blank" rel="noopener">Steam <span>Owhed</span></a></li>
+      <li><a href="https://www.tiktok.com/@owhed_off" target="_blank" rel="noopener">TikTok <span>@owhed_off</span></a></li>
+      <li><a href="https://www.twitch.tv/owhed_" target="_blank" rel="noopener">Twitch <span>owhed_</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="year">2026</span> Тимур, Owhed</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Тема ---------- */
+  const labelMode = () => $('mode').setAttribute('aria-label',
+    root.dataset.mode === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему');
+  labelMode();
+  $('mode').onclick = () => {
+    root.dataset.mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
+    labelMode();
+    try { localStorage.setItem('owhed-mode', root.dataset.mode); } catch (e) {}
+  };
+
+  /* ---------- Фото вместо совы ---------- */
+  const portrait = $('portrait');
+  if (portrait.dataset.photo) {
+    const img = new Image();
+    img.alt = 'Фото Тимура';
+    // Если ссылка не открылась, сова остаётся на месте
+    img.onload = () => { portrait.append(img); portrait.classList.add('has-photo'); };
+    img.src = portrait.dataset.photo;
+  }
+
+  /* ---------- Звёзды и взгляд совы ---------- */
+  $('stars').innerHTML = Array.from({ length: 60 }, (_, i) =>
+    `<circle cx="${(i * 61.8) % 100}%" cy="${(i * 37.3 + 5) % 96}%" r="${[1, 1.4, 2.2][i % 3]}" opacity="${[.35, .6, .9][i % 3]}"/>`).join('');
+  if (!calm) addEventListener('pointermove', e => {
+    const b = portrait.getBoundingClientRect();
+    if (b.bottom < 0) return;
+    const dx = e.clientX - b.left - b.width / 2, dy = e.clientY - b.top - b.height * .4;
+    const d = Math.hypot(dx, dy) || 1, k = Math.min(16, d / 12) / d;
+    $('pupils').setAttribute('transform', `translate(${dx * k} ${dy * k})`);
+  }, { passive: true });
+
+  /* ---------- Бот-визитка: ответы можно менять здесь ---------- */
+  const answers = {
+    'Кто ты?': 'Я бот Тимура. Он фронтенд-разработчик, многие знают его как Owhed.',
+    'Что умеешь?': 'Тимур сделает бота на Python или Rust.\nА ещё он занимается фронтендом.',
+    'Проекты': 'kx7: создан с помощью Claude Code.\nAsphalt 8 3.5.0j: скоро выйдет.',
+    'Как связаться?': 'Telegram: @owhed\nПочта: timurumurzakov64@gmail.com'
+  };
+  const say = (text, me) => {
+    const p = document.createElement('div');
+    p.className = me ? 'msg me' : 'msg';
+    p.textContent = text;
+    $('log').append(p);
+    $('log').scrollTop = $('log').scrollHeight;
+  };
+  say('Привет! Нажми на кнопку, и я отвечу.');
+  for (const q in answers) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = q;
+    b.onclick = () => { say(q, true); setTimeout(say, 450, answers[q]); };
+    $('keys').append(b);
+  }
+
+  /* ---------- Репозитории GitHub ----------
+     При каждом открытии сайт сам запрашивает публичные репозитории.
+     Новый репозиторий появится без правок в коде.
+     GitHub разрешает 60 запросов в час с одного IP, поэтому ответ
+     хранится 5 минут, а при сбое показывается последний известный список. */
+  const USER = 'Owhed', KEY = 'owhed-repos', FRESH = 5 * 60 * 1000;
+  const savedList = [
+    { name: 'owhed.github.io', html_url: 'https://github.com/Owhed/owhed.github.io' },
+    { name: 'kx7', html_url: 'https://github.com/Owhed/kx7' }
+  ];
+  const showRepos = list => {
+    $('repos').replaceChildren(...list.map(r => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
+      const add = (tag, text) => { const el = document.createElement(tag); el.textContent = text; a.append(el); };
+      add('b', r.name);
+      add('span', [r.description, r.language].filter(Boolean).join(', ') || 'Без описания');
+      add('span', r.pushed_at ? 'Обновлён ' + new Date(r.pushed_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+      li.append(a);
+      return li;
+    }));
+  };
+  const loadRepos = async () => {
+    let cache = null;
+    try { cache = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    if (!Array.isArray(cache?.list)) cache = null;
+    showRepos(cache ? cache.list : savedList);
+    if (cache && Date.now() - cache.time < FRESH) { $('repoNote').textContent = ''; return; }
+    try {
+      const list = [];
+      for (let page = 1; ; page++) {
+        const res = await fetch(`https://api.github.com/users/${USER}/repos?sort=created&per_page=100&page=${page}`);
+        if (!res.ok) throw new Error(res.status);
+        const part = await res.json();
+        list.push(...part.map(({ name, html_url, description, language, pushed_at }) => ({ name, html_url, description, language, pushed_at })));
+        if (part.length < 100) break;
+      }
+      showRepos(list);
+      $('repoNote').textContent = list.length ? '' : 'Публичных репозиториев пока нет.';
+      try { localStorage.setItem(KEY, JSON.stringify({ time: Date.now(), list })); } catch (e) {}
+    } catch (e) {
+      $('repoNote').textContent = 'GitHub сейчас не ответил, это последний сохранённый список. Полный список есть в профиле на GitHub.';
+    }
+  };
+  loadRepos();
+
+  /* ---------- Копирование email ---------- */
+  let timer;
+  const toast = text => {
+    $('toast').textContent = text;
+    $('toast').classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => $('toast').classList.remove('on'), 2600);
+  };
+  $('copy').onclick = async () => {
+    const mail = 'timurumurzakov64@gmail.com';
+    let ok = false;
+    try { await navigator.clipboard.writeText(mail); ok = true; }
+    catch (e) { // запасной способ, если браузер не дал доступ к буферу
+      const t = document.createElement('textarea');
+      t.value = mail; t.style.cssText = 'position:fixed;opacity:0';
+      document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      t.remove(); $('copy').focus();
+    }
+    toast(ok ? 'Email скопирован' : 'Не удалось скопировать. Адрес: ' + mail);
+  };
+
+  /* ---------- Появление блоков ---------- */
+  const seen = new IntersectionObserver(items => items.forEach(i => {
+    if (i.isIntersecting) { i.target.classList.add('in'); seen.unobserve(i.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+
+  $('year').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
