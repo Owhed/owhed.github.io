@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 PROFILE = 'https://steamcommunity.com/id/Owhed/?xml=1'
 LIBRARY = 'https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?'
 
-HIDE = {4150720}  # id игр, которые не показываем на сайте
+HIDE = set()  # id игр, которые не показывать на сайте, например {70, 105600}
 
 
 def get(url):
