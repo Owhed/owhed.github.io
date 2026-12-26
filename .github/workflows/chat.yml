@@ -1,0 +1,25 @@
+# Ставит и обновляет чат-бота на Cloudflare. Секреты: CF_TOKEN и BOT_TOKEN.
+name: Chat bot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, claude/festive-euler-wuglby]
+    paths: ['chat/**', '.github/workflows/chat.yml', '.github/scripts/chat.py']
+permissions:
+  contents: read
+concurrency:
+  group: chat
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Поставить бота
+        env:
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: python3 .github/scripts/chat.py
