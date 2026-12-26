@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/steam.yml', '.github/scripts/steam.py']
+    paths: ['.github/workflows/steam.yml']
 permissions:
   contents: write
 concurrency:
@@ -17,11 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - name: Собрать данные
-        env:
-          STEAM_KEY: ${{ secrets.STEAM_KEY }}
-        run: mkdir out && python3 .github/scripts/steam.py out/steam.json
+      - name: Взять данные у сервера чата
+        run: |
+          mkdir out
+          curl -sS --fail --retry 5 --retry-all-errors -H 'Origin: https://owhed.github.io' \
+            https://owhed-chat.timurumurzakov64.workers.dev/steam -o out/steam.json
+          jq -e '.games | length > 0' out/steam.json
       - name: Сохранить в ветку data
         env:
           TOKEN: ${{ github.token }}
