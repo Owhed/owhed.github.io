@@ -182,12 +182,7 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
   <h2 class="reveal font-display text-[clamp(28px,4.4vw,52px)] font-bold leading-tight">Обо мне и&nbsp;навыки</h2>
   <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 md:gap-5 lg:grid-cols-4">
 
-    <article class="card lift reveal flex flex-col justify-between gap-12 bg-gold p-7 text-navy sm:col-span-2 md:p-9 lg:row-span-2" style="position:relative;--shine:#fff">
-      <i data-lucide="sparkles" class="size-9"></i>
-      <p class="font-display text-[clamp(16px,2vw+10px,30px)] font-semibold leading-snug">Я пришёл к программированию от скуки. Оно мне очень понравилось.</p>
-    </article>
-
-    <div class="card glass reveal flex flex-col overflow-hidden sm:col-span-2 lg:row-span-3" style="--d:.1s">
+    <div class="card glass reveal flex flex-col overflow-hidden sm:col-span-2 lg:row-span-2">
       <div class="flex items-center gap-3.5 border-b border-edge px-6 py-5">
         <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-coral text-navy"><i data-lucide="bot" class="size-6"></i></span>
         <div><h3 class="font-semibold leading-tight">Бот-визитка</h3><p class="text-sm text-soft">Пример бота прямо на странице</p></div>
@@ -196,12 +191,12 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
       <div class="grid grid-cols-2 gap-2 px-6 pb-6" id="keys"></div>
     </div>
 
-    <article class="card glass lift reveal p-7">
+    <article class="card glass lift reveal p-7 lg:col-span-2 lg:flex lg:flex-col lg:justify-center">
       <i data-lucide="terminal" class="size-8 text-accent"></i>
       <h3 class="mt-8 font-display text-xl font-semibold">Python</h3>
       <p class="mt-2 text-soft">Сделаю бота под твою задачу.</p>
     </article>
-    <article class="card glass lift reveal p-7" style="--d:.1s">
+    <article class="card glass lift reveal p-7 lg:col-span-2 lg:flex lg:flex-col lg:justify-center" style="--d:.1s">
       <i data-lucide="cog" class="size-8 text-accent"></i>
       <h3 class="mt-8 font-display text-xl font-semibold">Rust</h3>
       <p class="mt-2 text-soft">Сделаю бота и на Rust.</p>
@@ -315,7 +310,6 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     'Написать в Telegram': 'Message on Telegram', 'Смотреть проекты': 'See projects',
     'Здесь будет фото Тимура': 'Timur’s photo will be here', 'Фото Тимура': 'Photo of Timur',
     'Обо мне и навыки': 'About me and skills',
-    'Я пришёл к программированию от скуки. Оно мне очень понравилось.': 'I got into programming out of boredom. I ended up really liking it.',
     'Бот-визитка': 'Business card bot', 'Пример бота прямо на странице': 'A sample bot right on the page', 'Чат с ботом': 'Chat with the bot',
     'Сделаю бота под твою задачу.': 'I’ll build a bot for your task.', 'Сделаю бота и на Rust.': 'I build bots in Rust too.',
     'Неофициальный клиент Telegram в стиле Discord для Android и iPhone. Украшения профиля, статистика музыки и 20 цветовых тем.':
