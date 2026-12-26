@@ -247,6 +247,25 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
   <p class="mt-5 text-[15px] text-soft" id="repoNote" role="status">Загружаю список с GitHub…</p>
 </section>
 
+<section id="games" class="py-20 md:py-32">
+  <h2 class="reveal font-display text-[clamp(28px,4.4vw,52px)] font-bold leading-tight">Игры</h2>
+  <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 md:gap-5">
+    <div class="card glass reveal flex items-center gap-5 p-6 md:p-7">
+      <i data-lucide="gamepad-2" class="size-9 shrink-0 text-accent"></i>
+      <div class="min-w-0"><h3 class="font-display text-xl font-semibold">Steam</h3><p class="mt-1 text-soft" id="steamNow" role="status"></p></div>
+    </div>
+    <div class="card glass reveal flex items-center gap-5 p-6 md:p-7" style="--d:.1s">
+      <i data-lucide="crosshair" class="size-9 shrink-0 text-accent"></i>
+      <div class="min-w-0"><h3 class="font-display text-xl font-semibold">Fortnite</h3><p class="mt-1 text-soft" id="fortniteNow" role="status"></p></div>
+    </div>
+  </div>
+  <div class="card glass reveal mt-4 p-3 md:mt-5 md:p-6">
+    <p class="px-2 pb-3 pt-2 text-lg font-semibold" id="steamTotal"></p>
+    <ul class="grid grid-cols-1 gap-x-8 md:grid-cols-2" id="gameList"></ul>
+    <button class="btn btn-glass mx-auto mb-3 mt-5 block min-h-12 cursor-pointer rounded-full border border-edge px-7 font-semibold md:mb-0" id="gameMore" type="button"></button>
+  </div>
+</section>
+
 <section id="anime" class="py-20 md:py-32">
   <h2 class="reveal font-display text-[clamp(28px,4.4vw,52px)] font-bold leading-tight">Моё аниме</h2>
   <p class="reveal mt-4 text-lg text-soft">Оценки мои, любимые отмечены сердцем</p>
@@ -308,6 +327,9 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     'GitHub сейчас не ответил, это последний сохранённый список. Полный список есть в профиле на GitHub.': 'GitHub didn’t respond, so this is the last saved list. The full list is on the GitHub profile.',
     'Клиент Telegram в стиле Discord для Android и iPhone': 'A Telegram client with a Discord look for Android and iPhone',
     'Без описания': 'No description', 'Обновлён': 'Updated',
+    'Игры': 'Games', 'Играет в': 'Playing', 'Сейчас не играет': 'Not playing right now', 'Статус сейчас неизвестен': 'Status unknown right now',
+    'Сейчас в игре': 'In game now', 'ник': 'username', 'Ник': 'Username', 'ч': 'h',
+    'Наиграно часов в Steam:': 'Hours played on Steam:', 'Игр в библиотеке:': 'Games in library:', 'Недавние игры в Steam': 'Recent Steam games',
     'Моё аниме': 'My anime', 'Оценки мои, любимые отмечены сердцем': 'My own scores, favorites are marked with a heart',
     'Показать все': 'Show all', 'Мой список на YummyAnime': 'My list on YummyAnime', 'Свернуть': 'Show less', 'любимое': 'favorite',
     'Напиши мне': 'Get in touch', 'Скопировать Email': 'Copy email', 'Мой бот': 'My bot',
@@ -583,12 +605,123 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     } catch (e) { /* остаётся последний известный список */ }
   };
 
+  /* ---------- Игры: Steam и Fortnite ----------
+     Часы и библиотека: файл steam.json, его каждые 5–15 минут обновляет GitHub
+     (.github/workflows/steam.yml).
+     Во что играю прямо сейчас: Discord через сервис Lanyard, проверка раз в 30 секунд.
+     Чтобы это включить, впиши сюда свой числовой ID из Discord: */
+  const DISCORD_ID = '';
+  const FORTNITE_NICK = 'Owhed_';
+  const STEAM_URL = 'https://raw.githubusercontent.com/Owhed/owhed.github.io/data/steam.json';
+  // Запасной список, если данные не загрузились
+  let steam = { time: 0, playing: '', full: false, games: [
+    {"id": 105600, "name": "Terraria", "hours": 57.0},
+    {"id": 1174180, "name": "Red Dead Redemption 2", "hours": 24.0},
+    {"id": 365670, "name": "Blender", "hours": 17.5},
+    {"id": 70, "name": "Half-Life", "hours": 16.5},
+    {"id": 413150, "name": "Stardew Valley", "hours": 14.2}
+  ] };
+  let discord = null; // названия запущенных игр или null, если Discord не ответил
+  let allGames = false;
+
+  const setNow = (el, text, on) => {
+    const dot = document.createElement('span');
+    dot.className = 'mr-2 inline-block size-2.5 rounded-full ' + (on ? 'bg-green-500 animate-pulse' : 'bg-edge');
+    el.replaceChildren(dot, text);
+    el.classList.toggle('text-soft', !on);
+    el.classList.toggle('font-semibold', on);
+  };
+  const showNow = () => {
+    const fresh = Date.now() / 1000 - steam.time < 3600;
+    const inSteam = discord?.find(name => steam.games.some(g => g.name.toLowerCase() === name.toLowerCase()));
+    const game = inSteam || (fresh && steam.playing);
+    if (game) setNow($('steamNow'), `${t('Играет в')} ${game}`, true);
+    else setNow($('steamNow'), t(fresh || discord ? 'Сейчас не играет' : 'Статус сейчас неизвестен'), false);
+
+    const inFortnite = discord?.some(name => name.toLowerCase() === 'fortnite');
+    const nick = `${t('ник')} ${FORTNITE_NICK}`;
+    if (inFortnite) setNow($('fortniteNow'), `${t('Сейчас в игре')}, ${nick}`, true);
+    else if (discord) setNow($('fortniteNow'), `${t('Сейчас не играет')}, ${nick}`, false);
+    else $('fortniteNow').textContent = `${t('Ник')} ${FORTNITE_NICK}`;
+  };
+  const showGames = () => {
+    const num = n => n.toLocaleString(lang === 'en' ? 'en-US' : 'ru-RU', { maximumFractionDigits: n < 10 ? 1 : 0 });
+    const list = [...steam.games].sort((a, b) => b.hours - a.hours);
+    const total = list.reduce((sum, g) => sum + g.hours, 0);
+    $('steamTotal').textContent = steam.full
+      ? `${t('Наиграно часов в Steam:')} ${num(total)}. ${t('Игр в библиотеке:')} ${num(list.length)}`
+      : t('Недавние игры в Steam');
+    $('gameList').replaceChildren(...(allGames ? list : list.slice(0, 10)).map(g => {
+      const li = document.createElement('li');
+      li.className = 'flex items-center gap-4 border-b border-edge px-2 py-2.5';
+      const cover = document.createElement('span');
+      cover.className = 'grid h-[35px] w-[92px] shrink-0 place-items-center overflow-hidden rounded-md bg-edge';
+      const pics = [g.img, g.icon].filter(u => /^https:/.test(u || ''));
+      const joystick = () => { const i = document.createElement('i'); i.dataset.lucide = 'gamepad-2'; i.setAttribute('class', 'size-5 text-soft'); cover.replaceChildren(i); };
+      if (pics.length) {
+        const img = new Image();
+        img.alt = ''; img.loading = 'lazy'; img.className = 'h-full w-full object-cover';
+        img.onerror = () => {
+          pics.shift();
+          if (pics.length) { img.className = 'h-full object-contain'; img.src = pics[0]; }
+          else { joystick(); drawIcons(); }
+        };
+        img.src = pics[0];
+        cover.append(img);
+      } else joystick();
+      const name = document.createElement('span');
+      name.className = 'min-w-0 grow text-[15px] font-medium leading-snug [overflow-wrap:anywhere]';
+      name.textContent = g.name;
+      const time = document.createElement('span');
+      time.className = 'shrink-0 font-semibold';
+      time.textContent = g.hours ? `${num(g.hours)} ${t('ч')}` : '';
+      li.append(cover, name, time);
+      return li;
+    }));
+    $('gameMore').hidden = list.length <= 10;
+    $('gameMore').textContent = allGames ? t('Свернуть') : `${t('Показать все')} (${list.length})`;
+    $('gameMore').setAttribute('aria-expanded', allGames);
+    showNow();
+    drawIcons();
+  };
+  $('gameMore').onclick = () => {
+    allGames = !allGames;
+    showGames();
+    if (!allGames) $('games').scrollIntoView();
+  };
+  const loadSteam = async () => {
+    try {
+      const res = await fetch(STEAM_URL + '?t=' + Math.floor(Date.now() / 60000));
+      if (!res.ok) throw new Error(res.status);
+      const data = await res.json();
+      if (!Array.isArray(data.games) || !data.games.length) return;
+      if (data.time === steam.time) return showNow();
+      steam = data;
+      showGames();
+    } catch (e) { showNow(); }
+  };
+  const loadDiscord = async () => {
+    if (!DISCORD_ID) return;
+    try {
+      const res = await fetch('https://api.lanyard.rest/v1/users/' + DISCORD_ID);
+      if (!res.ok) throw new Error(res.status);
+      const { data } = await res.json();
+      discord = data.discord_status === 'offline' ? null : data.activities.filter(a => a.type === 0).map(a => a.name);
+    } catch (e) { discord = null; }
+    showNow();
+  };
+  setInterval(() => { if (!document.hidden) loadDiscord(); }, 30 * 1000);
+  setInterval(() => { if (!document.hidden) loadSteam(); }, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadDiscord(); loadSteam(); } });
+
   /* ---------- Переключатель языка ---------- */
-  const applyLang = () => { translatePage(); labelMode(); showLinks(); startChat(); showAnime(); };
+  const applyLang = () => { translatePage(); labelMode(); showLinks(); startChat(); showAnime(); showGames(); };
   applyLang();
   note('Загружаю список с GitHub…');
   loadRepos();
   loadAnime();
+  loadSteam();
+  loadDiscord();
   $('lang').onclick = () => {
     lang = lang === 'ru' ? 'en' : 'ru';
     try { localStorage.setItem('owhed-lang', lang); } catch (e) {}
