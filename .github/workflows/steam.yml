@@ -1,9 +1,9 @@
-# Раз в 5–15 минут обновляет данные Steam для сайта.
+# Запасные данные Steam для сайта, раз в день. Основные отдаёт сервер из папки chat.
 # Файл steam.json кладётся в отдельную ветку data, сама ветка main не меняется.
 name: Steam
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '17 3 * * *'
   workflow_dispatch:
   push:
     branches: [main]

@@ -86,9 +86,48 @@ const fromTelegram = async (update, env) => {
   await telegram(env, 'setMessageReaction', { chat_id: m.chat.id, message_id: m.message_id, reaction: [{ type: 'emoji', emoji: '👌' }] }).catch(() => {});
 };
 
+// Статус и библиотека Steam. Ключ хранится в секрете STEAM_KEY.
+const steamApi = async (env, path, params) => {
+  const res = await fetch(`${env.STEAM_API || 'https://api.steampowered.com'}/${path}/?` + new URLSearchParams({ key: env.STEAM_KEY, format: 'json', ...params }));
+  if (!res.ok) throw new Error('Steam: ' + res.status);
+  return (await res.json()).response;
+};
+const steam = async env => {
+  const now = Math.floor(Date.now() / 1000);
+  const row = await env.DB.prepare("SELECT v FROM kv WHERE k = 'steam'").first();
+  const old = row && JSON.parse(row.v);
+  if (old && now - old.time < 60) return old;
+  try {
+    if (!env.STEAM_KEY) throw new Error('Steam: нет ключа');
+    const { players } = await steamApi(env, 'ISteamUser/GetPlayerSummaries/v2', { steamids: env.STEAM_ID });
+    if (!players?.length) throw new Error('Steam: пустой профиль');
+    let { games, gamesTime } = old || {};
+    // Библиотека меняется редко, её хватает раз в 10 минут
+    if (!games || now - gamesTime > 600) {
+      const { games: owned } = await steamApi(env, 'IPlayerService/GetOwnedGames/v1', { steamid: env.STEAM_ID, include_appinfo: 1, include_played_free_games: 1 });
+      if (owned?.length) {
+        games = owned.map(g => ({
+          id: g.appid, name: g.name || '', hours: Math.round((g.playtime_forever || 0) / 6) / 10,
+          img: `https://cdn.cloudflare.steamstatic.com/steam/apps/${g.appid}/capsule_184x69.jpg`,
+          icon: g.img_icon_url ? `https://media.steampowered.com/steamcommunity/public/images/apps/${g.appid}/${g.img_icon_url}.jpg` : ''
+        })).sort((a, b) => b.hours - a.hours);
+        gamesTime = now;
+      } else if (!games) throw new Error('Steam: пустая библиотека');
+    }
+    const data = { time: now, playing: players[0].gameextrainfo || '', full: true, games, gamesTime };
+    await env.DB.prepare("INSERT INTO kv VALUES ('steam', ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v").bind(JSON.stringify(data)).run();
+    return data;
+  } catch (e) {
+    console.error(e.message);
+    if (old) return old;
+    throw e;
+  }
+};
+
 const fromSite = async (path, req, env) => {
   const db = env.DB;
   if (path === '/votes') return { votes: await counts(db) };
+  if (path === '/steam') return steam(env);
   const body = await req.json().catch(() => null);
   if (!body || !UUID.test(body.chat)) return { error: 'bad', status: 400 };
   const { chat } = body;

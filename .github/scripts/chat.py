@@ -12,6 +12,7 @@ CF = os.environ.get('CF_API', 'https://api.cloudflare.com/client/v4')
 TG = os.environ.get('TG_API', 'https://api.telegram.org')
 cf_token = os.environ.get('CF_TOKEN', '').strip()
 bot_token = os.environ.get('BOT_TOKEN', '').strip()
+steam_key = os.environ.get('STEAM_KEY', '').strip()
 
 
 def stop(text):
@@ -79,9 +80,10 @@ open(path, 'w', encoding='utf-8').write(config)
 
 secrets = os.path.join(os.environ.get('RUNNER_TEMP', '/tmp'), 'secrets.json')
 with open(os.open(secrets, os.O_CREAT | os.O_WRONLY | os.O_TRUNC, 0o600), 'w') as f:
-    json.dump({'BOT_TOKEN': bot_token}, f)
+    json.dump({'BOT_TOKEN': bot_token, **({'STEAM_KEY': steam_key} if steam_key else {})}, f)
 env = {**os.environ, 'CLOUDFLARE_API_TOKEN': cf_token, 'CLOUDFLARE_ACCOUNT_ID': accounts[0]['id'], 'WRANGLER_SEND_METRICS': 'false'}
 env.pop('BOT_TOKEN', None)
+env.pop('STEAM_KEY', None)
 try:
     done = subprocess.run(os.environ.get('WRANGLER', 'npx --yes wrangler@4.177.0').split() + ['deploy', '--secrets-file', secrets], cwd='chat', env=env)
 finally:

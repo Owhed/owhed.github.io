@@ -22,4 +22,5 @@ jobs:
         env:
           CF_TOKEN: ${{ secrets.CF_TOKEN }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          STEAM_KEY: ${{ secrets.STEAM_KEY }}
         run: python3 .github/scripts/chat.py

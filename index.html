@@ -294,6 +294,24 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
   </div>
 </section>
 
+<section id="donate" class="py-20 md:py-32">
+  <h2 class="reveal font-display text-[clamp(28px,4.4vw,52px)] font-bold leading-tight">Поддержать меня</h2>
+  <p class="reveal mt-4 text-lg text-soft">Если хочешь задонатить, выбери монету</p>
+  <div class="card glass reveal mt-10 grid gap-8 p-5 md:p-10 lg:grid-cols-2 lg:gap-12">
+    <div class="grid grid-cols-2 content-start gap-2.5" id="coins" role="group" aria-label="Монета"></div>
+    <div class="flex min-w-0 flex-col items-center gap-6 sm:flex-row sm:items-start lg:flex-col lg:items-center xl:flex-row xl:items-start">
+      <div class="size-52 shrink-0 rounded-3xl bg-white p-4"><svg id="coinQr" class="h-full w-full" role="img" shape-rendering="crispEdges"></svg></div>
+      <div class="w-full min-w-0 grow">
+        <p class="font-display text-xl font-semibold" id="coinName"></p>
+        <p class="mt-1 text-soft" id="coinNet"></p>
+        <p class="mt-4 select-all font-mono text-[15px] leading-relaxed [overflow-wrap:anywhere]" id="coinAddr"></p>
+        <button class="btn btn-gold mt-5 inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full px-6 font-semibold" id="coinCopy" type="button"><i data-lucide="copy" class="size-5"></i>Скопировать адрес</button>
+        <p class="mt-4 text-[15px] text-soft" id="coinWarn"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contacts" class="py-20 md:py-32">
   <div class="card glass reveal grid gap-12 p-7 md:p-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
     <div>
@@ -351,6 +369,9 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     'Сообщение': 'Message', 'Отправить': 'Send', 'Привет! Пиши что угодно, это анонимно. Переписка сохранится в этом браузере.': 'Hi! Write anything, it is anonymous. The chat stays in this browser.',
     'Слишком часто. Попробуй позже': 'Too many messages. Try again later', 'Тебе закрыли доступ к чату': 'You have been blocked from this chat',
     'Не отправилось. Попробуй ещё раз': 'Not sent. Try again',
+    'Поддержать меня': 'Support me', 'Если хочешь задонатить, выбери монету': 'If you want to donate, pick a coin', 'Монета': 'Coin',
+    'сеть': 'network:', 'Сеть': 'Network:', 'Скопировать адрес': 'Copy address', 'Адрес скопирован': 'Address copied', 'QR-код адреса': 'QR code for',
+    'Отправляй только в сети': 'Only send on', 'иначе деньги могут потеряться.': 'otherwise the money may be lost.',
     'Игры': 'Games', 'Играет в': 'Playing', 'Сейчас не играет': 'Not playing right now', 'Статус сейчас неизвестен': 'Status unknown right now',
     'Сейчас в игре': 'In game now', 'ник': 'username', 'Ник': 'Username', 'ч': 'h',
     'Наиграно часов в Steam:': 'Hours played on Steam:', 'Игр в библиотеке:': 'Games in library:', 'Недавние игры в Steam': 'Recent Steam games',
@@ -630,8 +651,8 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
   };
 
   /* ---------- Игры: Steam и Fortnite ----------
-     Часы и библиотека: файл steam.json, его каждые 5–15 минут обновляет GitHub
-     (.github/workflows/steam.yml).
+     Часы, библиотека и статус: сервер из папки chat, свежесть до минуты.
+     Если он не ответил, берётся файл steam.json, его раз в день обновляет GitHub.
      Во что играю прямо сейчас: Discord через сервис Lanyard, проверка раз в 30 секунд.
      Чтобы это включить, впиши сюда свой числовой ID из Discord: */
   const DISCORD_ID = '1203578242494103563';
@@ -715,15 +736,19 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     if (!allGames) $('games').scrollIntoView();
   };
   const loadSteam = async () => {
-    try {
-      const res = await fetch(STEAM_URL + '?t=' + Math.floor(Date.now() / 60000));
-      if (!res.ok) throw new Error(res.status);
-      const data = await res.json();
-      if (!Array.isArray(data.games) || !data.games.length) return;
-      if (data.time === steam.time) return showNow();
-      steam = data;
-      showGames();
-    } catch (e) { showNow(); }
+    for (const url of [CHAT_URL && CHAT_URL + '/steam', STEAM_URL + '?t=' + Math.floor(Date.now() / 60000)]) {
+      if (!url) continue;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        if (!Array.isArray(data.games) || !data.games.length) continue;
+        const same = JSON.stringify(data.games) === JSON.stringify(steam.games);
+        steam = data;
+        return same ? showNow() : showGames();
+      } catch (e) { /* пробуем запасной адрес */ }
+    }
+    showNow();
   };
   const loadDiscord = async () => {
     if (!DISCORD_ID) return;
@@ -736,7 +761,7 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     showNow();
   };
   setInterval(() => { if (!document.hidden) loadDiscord(); }, 30 * 1000);
-  setInterval(() => { if (!document.hidden) loadSteam(); }, 5 * 60 * 1000);
+  setInterval(() => { if (!document.hidden) loadSteam(); }, 60 * 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadDiscord(); loadSteam(); } });
 
   /* ---------- Кто я вам и анонимный чат ----------
@@ -844,8 +869,63 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     sending = false; $('anonSend').disabled = false;
   };
 
+  /* ---------- Донаты ----------
+     Монета, сеть, адрес. Для нового адреса нужен и новый QR ниже:
+     каждая строка точек записана шестнадцатеричным числом. */
+  const COINS = [
+    ['Bitcoin (BTC)', 'Bitcoin', 'bc1qpe00uztc24fj5k3mwcyjlcenwr7zh64z7czd04'],
+    ['Tether (USDT)', 'TRON', 'TQ4NzTFeEjt5pLfEG4cvTcUSih3W2ncr98'],
+    ['Ethereum (ETH)', 'Ethereum', '0x6d059c9b7957a19719ee8910AF017b30BA0557b0'],
+    ['Solana (SOL)', 'Solana', 'H7mZJQf5RBq68RcGe8cJQ1bR2PtNZmw1nYqYzYp7Py6K'],
+    ['Gram (GRAM)', 'TON', 'UQDT1kkEirbQOmUlfvc9AX5LaKZUDteRw44uRQg_xOtpAOjc'],
+    ['BNB', 'BSC', '0x6d059c9b7957a19719ee8910AF017b30BA0557b0'],
+    ['USDC', 'Arbitrum', '0x6d059c9b7957a19719ee8910AF017b30BA0557b0'],
+    ['Ethereum (ETH)', 'Robinhood', '0x6d059c9b7957a19719ee8910AF017b30BA0557b0']
+  ];
+  const QR = {
+    'bc1qpe00uztc24fj5k3mwcyjlcenwr7zh64z7czd04':
+      '1fcf4b7f 1041e541 1755425d 1759d85d 17501f5d 105dad41 1fd5557f 127700 17c4f97c 1b90cf51 860a1a8 1c3215d8 5eafa8e 1cbf0771 16db6d12 1c8522b9 d7b8926 1d9156fb 14562108 103c02c3 13629bfe 105d13 1fcd7b50 10521713 175639ff 17558223 17516af2 104943fa 1fd0f8fc',
+    '0x6d059c9b7957a19719ee8910AF017b30BA0557b0':
+      '1fc04a7f 10463541 175d255d 1759ac5d 17537b5d 10556541 1fd5557f 154100 17c2ac7c 1e94735b 8796530 ba16003 15dbfac 1d814251 11ebf522 15a34472 12c1f12f 141106d9 1749a588 173a0312 1246a1fe 145715 1fc13b5a 1056151b 17533df7 175c8283 175af57e 1047a7b2 1fd03c0c',
+    'TQ4NzTFeEjt5pLfEG4cvTcUSih3W2ncr98':
+      '1fcce17f 1040f141 175ba25d 1755605d 1751335d 10580c41 1fd5557f 1c5100 17c5097c a4ed7e 16e8e4b4 18afa3ba 25c592c 11a0f95 18fa3556 15b666b8 136a1c2a 1139c3f8 1146ec00 172181ca 15e871f0 131318 1fc53b54 1050411b 17552df6 1752530b 17506eba 1045d43a 1fdaca30',
+    'H7mZJQf5RBq68RcGe8cJQ1bR2PtNZmw1nYqYzYp7Py6K':
+      '1fde4127f 10510ad41 175a1e55d 174b2035d 1757edb5d 10404de41 1fd55557f 483300 13f06b297 19900479f 45a6db73 14126a035 157bddfc8 108f12420 18415c51e 10b7a62cd 9facbef0 f2781db1 9edf2255 f195d90d 10e6e381e 1786957f5 15ccf4677 160a5c344 1dd0271f4 18f0310 1fdaf6f52 10539131e 17526fbff 175f092b9 174b95bd7 1046746df 1fd7817a8',
+    'UQDT1kkEirbQOmUlfvc9AX5LaKZUDteRw44uRQg_xOtpAOjc':
+      '1fd2d9a7f 105c84341 17490a35d 175c71f5d 174c41b5d 1042c3041 1fd55557f 1349600 16e55a04b 199631407 1d7758ff1 1f35c6049 15c9264b6 11a89c1e3 5d34030 163753ca6 186b7efd7 143e48df9 c6aa91d6 98563090 1768e793a 13b66c2ce 6e2dc71b ca95271a 1467787f8 1d1a313 1fddc2f50 1058c3f16 174ee93f7 175f47509 1754065cc 104e7e221 1fdeb5a98'
+  };
+  let coin = 0;
+  const showCoin = () => {
+    const [name, net, addr] = COINS[coin];
+    [...$('coins').children].forEach((b, i) => {
+      b.setAttribute('aria-pressed', i === coin);
+      b.classList.toggle('!border-accent', i === coin);
+      b.lastChild.textContent = `${t('сеть')} ${COINS[i][1]}`;
+    });
+    const rows = QR[addr].split(' '), size = rows.length;
+    $('coinQr').setAttribute('viewBox', `0 0 ${size} ${size}`);
+    $('coinQr').setAttribute('aria-label', `${t('QR-код адреса')} ${name}`);
+    $('coinQr').innerHTML = `<path fill="#000" d="${rows.map((r, y) =>
+      [...BigInt('0x' + r).toString(2).padStart(size, '0')].map((v, x) => v === '1' ? `M${x} ${y}h1v1h-1z` : '').join('')).join('')}"/>`;
+    $('coinName').textContent = name;
+    $('coinNet').textContent = `${t('Сеть')} ${net}`;
+    $('coinAddr').textContent = addr;
+    $('coinWarn').textContent = `${t('Отправляй только в сети')} ${net}, ${t('иначе деньги могут потеряться.')}`;
+  };
+  $('coins').append(...COINS.map(([name], i) => {
+    const b = document.createElement('button'), n = document.createElement('b'), s = document.createElement('span');
+    b.type = 'button';
+    b.className = 'btn btn-glass min-h-16 cursor-pointer rounded-2xl border border-edge px-4 py-2.5 text-left leading-snug';
+    n.className = 'block font-semibold'; n.textContent = name;
+    s.className = 'text-[15px] text-soft';
+    b.append(n, s);
+    b.onclick = () => { coin = i; showCoin(); };
+    return b;
+  }));
+  $('coinCopy').onclick = () => copyText(COINS[coin][2], 'Адрес скопирован', $('coinCopy'));
+
   /* ---------- Переключатель языка ---------- */
-  const applyLang = () => { translatePage(); labelMode(); showLinks(); startChat(); showAnime(); showGames(); showPicks(); showLetters(); $('anonText').placeholder = t('Сообщение'); };
+  const applyLang = () => { translatePage(); labelMode(); showLinks(); startChat(); showAnime(); showGames(); showPicks(); showLetters(); showCoin(); $('anonText').placeholder = t('Сообщение'); };
   applyLang();
   note('Загружаю список с GitHub…');
   loadRepos();
@@ -868,19 +948,19 @@ header > .glass, nav.glass { background: color-mix(in srgb, var(--bg) 74%, trans
     clearTimeout(timer);
     timer = setTimeout(() => $('toast').classList.remove('on'), 2600);
   };
-  $('copy').onclick = async () => {
-    const mail = 'timurumurzakov64@gmail.com';
+  const copyText = async (text, done, button) => {
     let ok = false;
-    try { await navigator.clipboard.writeText(mail); ok = true; }
+    try { await navigator.clipboard.writeText(text); ok = true; }
     catch (e) { // запасной способ, если браузер не дал доступ к буферу
       const t = document.createElement('textarea');
-      t.value = mail; t.style.cssText = 'position:fixed;opacity:0';
+      t.value = text; t.style.cssText = 'position:fixed;opacity:0';
       document.body.append(t); t.select();
       try { ok = document.execCommand('copy'); } catch (e2) {}
-      t.remove(); $('copy').focus();
+      t.remove(); button.focus();
     }
-    toast(ok ? t('Email скопирован') : t('Не удалось скопировать. Адрес:') + ' ' + mail);
+    toast(ok ? t(done) : t('Не удалось скопировать. Адрес:') + ' ' + text);
   };
+  $('copy').onclick = () => copyText('timurumurzakov64@gmail.com', 'Email скопирован', $('copy'));
 
   /* ---------- Появление блоков ---------- */
   const seen = new IntersectionObserver(items => items.forEach(i => {
